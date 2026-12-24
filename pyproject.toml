@@ -1,0 +1,10 @@
+# Tooling only: install the two Python packages from backend-tiger-ai/, not this root.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

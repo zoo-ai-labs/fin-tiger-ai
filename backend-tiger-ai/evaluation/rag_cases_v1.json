@@ -1,0 +1,83 @@
+[
+  {
+    "case_id": "RAG_Q4_Q5_Q6",
+    "scenario": "rag_baseline",
+    "turns": [
+      {
+        "question_id": "Q4",
+        "message": "帮我找最多5个与钱包 FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z 最近30天短线交易风格最接近的钱包，展示相似度、盈亏、胜率和交易次数，并根据已有数据，用一句话总结返回钱包的共同交易特征；",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "similar_short",
+          "window_days": 30,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "similar",
+          "wallet_address": "FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z",
+          "target_window": 30,
+          "limit": 5,
+          "source_turn": null
+        }
+      },
+      {
+        "question_id": "Q5",
+        "message": "帮我找最多5个与钱包 E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS 最近180天长期稳健交易风格最接近的钱包，展示相似度、盈亏、胜率和交易次数，并根据已有数据，用一句话总结返回钱包体现稳健风格的共同特点；",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "similar_steady",
+          "window_days": 180,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "similar",
+          "wallet_address": "E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS",
+          "target_window": 180,
+          "limit": 5,
+          "source_turn": null
+        }
+      },
+      {
+        "question_id": "Q6",
+        "message": "请对前面 Q4 返回的短线相似钱包，按原结果对应的最近30天已实现盈亏从高到低排序，并根据已有指标，用一句话点评第一名的表现特点；",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "similar_rerank",
+          "window_days": 30,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "rerank",
+          "wallet_address": null,
+          "target_window": 30,
+          "limit": 5,
+          "source_turn": 0
+        }
+      }
+    ]
+  }
+]

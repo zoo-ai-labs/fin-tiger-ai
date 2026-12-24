@@ -1,0 +1,85 @@
+[
+  {
+    "case_id": "RAG_V6_Q456_CONCLUSION_FIRST",
+    "scenario": "rag_v6_q6_conclusion_first",
+    "turns": [
+      {
+        "question_id": "Q4",
+        "message": "帮我找最多5个与钱包 FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z 最近30天交易表现最接近的钱包，展示PnL、ROI、胜率、交易次数、相似度和余弦距离，并根据已有数据，用一句话总结返回钱包的共同表现；",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "similar_short",
+          "window_days": 30,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "similar",
+          "wallet_address": "FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z",
+          "target_window": 30,
+          "limit": 5,
+          "source_turn": null
+        }
+      },
+      {
+        "question_id": "Q5",
+        "message": "找最多5个与钱包 E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS 最近180天交易表现最接近的钱包，展示目标钱包和相似钱包的PnL、ROI、胜率和交易次数，并根据已有数据，用一句话总结目标与返回钱包的共同表现。",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "similar_long",
+          "window_days": 180,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "similar",
+          "wallet_address": "E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS",
+          "target_window": 180,
+          "limit": 5,
+          "source_turn": null
+        }
+      },
+      {
+        "question_id": "Q6",
+        "message": "查询最近30天Solana已实现盈亏前20钱包，从中选出3个交易表现差异化的钱包，请用两句话概括它们的差异，然后展示各自的指标。",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "diverse_wallets",
+          "window_days": 30,
+          "exact": {
+            "meta.diversity_diagnostics.explanation_policy": "win-pnl-first-two-sentences-v1"
+          },
+          "quality": {},
+          "sql_oracle": "diverse",
+          "wallet_address": null,
+          "target_window": 30,
+          "limit": 3,
+          "source_turn": null
+        }
+      }
+    ]
+  }
+]

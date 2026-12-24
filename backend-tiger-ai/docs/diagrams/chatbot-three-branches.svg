@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">AI Chatbot：Jev 路由与三分支业务流程</title>
+<desc id="desc">用户提问经 LangChain 与 Jev 识别意图后进入三条路径：Q1、Q2、Q3、Q9 为 ReAct 与 SQL 查询；Q4、Q5 为 pgvector 混合检索，Q6 只对原候选按盈利重排；Q7、Q8 为 SQL 取证与 LLM Few-shot 推理。三分支共享 PostgreSQL 与 pgvector 本地知识库，经事实核验和数值回填后统一回答。无法识别或信息不全时提示用户补充。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8192a8"/></marker></defs>
+<rect width="1920" height="1080" fill="#ffffff"/>
+<text x="72" y="61" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="600" fill="#647b99" text-anchor="start">WEB3 SMART MONEY  /  BUSINESS LOGIC</text>
+<text x="72" y="132" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="56" font-weight="600" fill="#172f4c" text-anchor="start">九个问题，三条可信回答路径</text>
+<text x="72" y="181" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="400" fill="#63758a" text-anchor="start">LangChain + Jev 路由 · PostgreSQL + pgvector 本地知识库 · LLM 受控解读</text>
+<rect x="72" y="227" width="340" height="100" rx="18" fill="#f5f7fb" stroke="#dce3ed" stroke-width="2"/>
+<text x="242" y="268" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="600" fill="#203651" text-anchor="middle">用户提问</text>
+<text x="242" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#64758c" text-anchor="middle">九问业务 / 多轮上下文</text>
+<polyline points="412,277 532,277" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="532" y="217" width="848" height="120" rx="18" fill="#eaf1ff" stroke="#6489c6" stroke-width="2"/>
+<text x="956" y="263" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="600" fill="#244975" text-anchor="middle">LangChain 全局三分支路由</text>
+<text x="956" y="305" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#4d688b" text-anchor="middle">Jev 识别意图与场景 → 校验参数和上下文 → 分发业务流程</text>
+<polyline points="1380,277 1508,277" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<rect x="1508" y="227" width="340" height="100" rx="18" fill="#fcfaf5" stroke="#e4dbc5" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1678" y="269" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#806942" text-anchor="middle">澄清与能力提示</text>
+<text x="1678" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#8b7b60" text-anchor="middle">信息不足 / 无法识别</text>
+<polyline points="956,337 956,366" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round"/>
+<polyline points="352,366 1568,366" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round"/>
+<polyline points="352,366 352,400" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="960,366 960,400" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1568,366 1568,400" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="72" y="400" width="560" height="320" rx="20" fill="#f0f5ff" stroke="#cad9ee" stroke-width="2"/>
+<rect x="96" y="421" width="512" height="39" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="112" y="449" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="600" fill="#365f96" text-anchor="start">Q1 / Q2 / Q3 / Q9</text>
+<text x="100" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="600" fill="#203651" text-anchor="start">01  榜单与指标查询</text>
+<text x="100" y="551" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="600" fill="#365f96" text-anchor="start">ReAct Agent → 本地 SQL 工具</text>
+<text x="100" y="605" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">收益榜单 · 同钱包双窗口比较</text>
+<text x="100" y="644" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">阈值筛选 · 观察清单</text>
+<line x1="100" y1="668" x2="604" y2="668" stroke="#cad9ee" stroke-width="1.5"/>
+<text x="100" y="702" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#365f96" text-anchor="start">SQL 直接取数 · 不做数值推理</text>
+<polyline points="352,720 352,770" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="680" y="400" width="560" height="320" rx="20" fill="#edf8f5" stroke="#c4e2d8" stroke-width="2"/>
+<rect x="704" y="421" width="512" height="39" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="720" y="449" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="600" fill="#287763" text-anchor="start">Q4 / Q5 / Q6</text>
+<text x="708" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="600" fill="#203651" text-anchor="start">02  相似钱包检索</text>
+<text x="708" y="551" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="600" fill="#287763" text-anchor="start">PGVector RAG 检索</text>
+<text x="708" y="605" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">Q4/Q5  向量 + 文本召回 + 融合排序</text>
+<text x="708" y="644" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">Q6  仅对原候选按盈利重排</text>
+<line x1="708" y1="668" x2="1212" y2="668" stroke="#c4e2d8" stroke-width="1.5"/>
+<text x="708" y="702" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#287763" text-anchor="start">原批次 · 原窗口 · 原候选</text>
+<polyline points="960,720 960,770" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1288" y="400" width="560" height="320" rx="20" fill="#f4f0fb" stroke="#dacfeb" stroke-width="2"/>
+<rect x="1312" y="421" width="512" height="39" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="1328" y="449" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="600" fill="#74519b" text-anchor="start">Q7 / Q8</text>
+<text x="1316" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="600" fill="#203651" text-anchor="start">03  定性评估</text>
+<text x="1316" y="551" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="600" fill="#74519b" text-anchor="start">SQL 取证 → LLM Few-shot 推理</text>
+<text x="1316" y="605" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">Q7  表现评价 · 优点与风险</text>
+<text x="1316" y="644" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#52677f" text-anchor="start">Q8  收益 / 活跃度 / 注意事项</text>
+<line x1="1316" y1="668" x2="1820" y2="668" stroke="#dacfeb" stroke-width="1.5"/>
+<text x="1316" y="702" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#74519b" text-anchor="start">仅选择授权事实 · 判断可溯源</text>
+<polyline points="1568,720 1568,770" fill="none" stroke="#8192a8" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="72" y="770" width="1776" height="118" rx="20" fill="#f0f5fb" stroke="#d2dfed" stroke-width="2"/>
+<text x="960" y="817" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="600" fill="#203e62" text-anchor="middle">统一回答：指标与排名 · 相似钱包 · 评价与风险</text>
+<text x="960" y="861" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="400" fill="#5e7592" text-anchor="middle">事实核验 → SQL 数值回填 → 关联证据 → 返回用户</text>
+<rect x="72" y="922" width="1776" height="74" rx="14" fill="#f6f8fa" stroke="#e2e7ed" stroke-width="2"/>
+<text x="100" y="969" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="600" fill="#304c69" text-anchor="start">共享数据底座（支撑三分支）</text>
+<text x="596" y="969" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="400" fill="#5c718a" text-anchor="start">PostgreSQL + pgvector  |  SQL 指标 · 钱包行为向量 · 可追溯证据</text>
+<text x="72" y="1040" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#697b90" text-anchor="start">核心原则：数值与排序由 SQL 完成，模型负责问题理解与基于证据的解读。</text>
+<text x="1848" y="1040" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#8a98a9" text-anchor="end">业务逻辑示意</text>
+</svg>

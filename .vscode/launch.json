@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FinTiger AI — 调试 Jev Q1（真实调用）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "python": "${workspaceFolder}/backend-tiger-ai/.venv/bin/python",
+      "cwd": "${workspaceFolder}/backend-tiger-ai",
+      "args": [
+        "-v",
+        "-x",
+        "-s",
+        "-m",
+        "live_jev",
+        "tests/test_jev_live.py",
+        "-k",
+        "Q1",
+        "--tb=short",
+        "--log-cli-level=INFO"
+      ],
+      "envFile": "${workspaceFolder}/backend-tiger-ai/smart_money_agent/.env",
+      "env": {
+        "SM_RUN_LIVE_JEV": "1",
+        "AGENT_ROUTER_TRUST_ENV": "true",
+        "AGENT_ROUTER_TIMEOUT": "10",
+        "AGENT_REQUEST_TIMEOUT": "120",
+        "HTTPS_PROXY": "http://127.0.0.1:33210",
+        "NO_PROXY": "localhost,127.0.0.1"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

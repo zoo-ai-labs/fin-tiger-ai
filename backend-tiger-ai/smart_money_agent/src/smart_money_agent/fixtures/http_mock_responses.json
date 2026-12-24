@@ -1,0 +1,1261 @@
+{
+  "Q1": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_rank",
+      "items": [
+        {
+          "roi": "0.42000000000000000000",
+          "rank": 1,
+          "pnl_sol": "420.000000000000",
+          "reasons": [],
+          "win_rate": "0.58000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+          "token_count": 34,
+          "trade_count": 70,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+        },
+        {
+          "roi": "0.37500000000000000000",
+          "rank": 2,
+          "pnl_sol": "300.000000000000",
+          "reasons": [],
+          "win_rate": "0.75000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+          "token_count": 20,
+          "trade_count": 90,
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "closed_trades": 60,
+          "data_coverage": "1.000000000",
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+        },
+        {
+          "roi": "0.56000000000000000000",
+          "rank": 3,
+          "pnl_sol": "280.000000000000",
+          "reasons": [],
+          "win_rate": "0.72000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+          "token_count": 18,
+          "trade_count": 80,
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8"
+        },
+        {
+          "roi": "0.33333333333333333333",
+          "rank": 4,
+          "pnl_sol": "200.000000000000",
+          "reasons": [],
+          "win_rate": "0.62000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:30",
+          "token_count": 15,
+          "trade_count": 75,
+          "explorer_url": "https://explorer.solana.com/address/GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq"
+        },
+        {
+          "roi": "0.33333333333333333333",
+          "rank": 5,
+          "pnl_sol": "150.000000000000",
+          "reasons": [],
+          "win_rate": "0.80000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:30",
+          "token_count": 12,
+          "trade_count": 55,
+          "explorer_url": "https://explorer.solana.com/address/LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "closed_trades": 30,
+          "data_coverage": "1.000000000",
+          "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY"
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "16ac1ebf7efc4d089653754c44ea49ae",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": 30,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 5,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 5,
+      "parameter_sources": {}
+    },
+    "error": null,
+    "intent": "rank_query",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": null,
+    "scenario": "top_wallets",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "5032e480-f170-4f3a-aa2f-301392f96448",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  },
+  "Q2": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_rank",
+      "items": [
+        {
+          "roi": "1.8750000000000000",
+          "rank": 1,
+          "pnl_sol": "1500.000000000000",
+          "reasons": [],
+          "win_rate": "0.75000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:180",
+          "token_count": 20,
+          "trade_count": 90,
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "closed_trades": 60,
+          "data_coverage": "1.000000000",
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+        },
+        {
+          "roi": "1.1000000000000000",
+          "rank": 2,
+          "pnl_sol": "1100.000000000000",
+          "reasons": [],
+          "win_rate": "0.58000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:180",
+          "token_count": 34,
+          "trade_count": 70,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+        },
+        {
+          "roi": "0.56000000000000000000",
+          "rank": 3,
+          "pnl_sol": "280.000000000000",
+          "reasons": [],
+          "win_rate": "0.72000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:180",
+          "token_count": 18,
+          "trade_count": 80,
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8"
+        },
+        {
+          "roi": "0.33333333333333333333",
+          "rank": 4,
+          "pnl_sol": "200.000000000000",
+          "reasons": [],
+          "win_rate": "0.62000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:180",
+          "token_count": 15,
+          "trade_count": 75,
+          "explorer_url": "https://explorer.solana.com/address/GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq"
+        },
+        {
+          "roi": "0.33333333333333333333",
+          "rank": 5,
+          "pnl_sol": "150.000000000000",
+          "reasons": [],
+          "win_rate": "0.80000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:180",
+          "token_count": 12,
+          "trade_count": 55,
+          "explorer_url": "https://explorer.solana.com/address/LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "closed_trades": 30,
+          "data_coverage": "1.000000000",
+          "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY"
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "a739b8b1383243a1abdf73f79c140434",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": 180,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 5,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 5,
+      "parameter_sources": {}
+    },
+    "error": null,
+    "intent": "rank_query",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": null,
+    "scenario": "top_wallets",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "ea417728-f687-4293-aa5d-2a9fbf830d99",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  },
+  "Q3": {
+    "request_id": "a19a284e-8d70-43b3-9424-bf06fe0f1221",
+    "session_id": "63d45fe1-fa39-40c1-bb19-56096ecf0bcc",
+    "status": "ok",
+    "code": "OK",
+    "message": "已返回经过SQL核验的结果。",
+    "intent": "rank_query",
+    "scenario": "top_win_rate",
+    "data": {
+      "kind": "wallet_rank",
+      "items": [
+        {
+          "wallet_address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "explorer_url": "https://explorer.solana.com/address/US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "pnl_sol": "80.000000000000",
+          "roi": null,
+          "win_rate": "0.83333333333333333333",
+          "trade_count": 32,
+          "evidence_id": "350647d9-64e8-4286-a198-11baaa5194c7:US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx:30",
+          "rank": 1,
+          "closed_trades": 12,
+          "token_count": 10,
+          "data_coverage": "1.000000000",
+          "reasons": [],
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE",
+            "SMALL_SAMPLE"
+          ],
+          "win_rate_percent": "83.33"
+        },
+        {
+          "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "explorer_url": "https://explorer.solana.com/address/LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "pnl_sol": "150.000000000000",
+          "roi": "0.33333333333333333333",
+          "win_rate": "0.80000000000000000000",
+          "trade_count": 55,
+          "evidence_id": "350647d9-64e8-4286-a198-11baaa5194c7:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:30",
+          "rank": 2,
+          "closed_trades": 30,
+          "token_count": 12,
+          "data_coverage": "1.000000000",
+          "reasons": [],
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "win_rate_percent": "80.00"
+        },
+        {
+          "wallet_address": "gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5",
+          "explorer_url": "https://explorer.solana.com/address/gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5",
+          "pnl_sol": "20.000000000000",
+          "roi": "0.20000000000000000000",
+          "win_rate": "0.80000000000000000000",
+          "trade_count": 20,
+          "evidence_id": "350647d9-64e8-4286-a198-11baaa5194c7:gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5:30",
+          "rank": 3,
+          "closed_trades": 20,
+          "token_count": 4,
+          "data_coverage": "1.000000000",
+          "reasons": [],
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "win_rate_percent": "80.00"
+        },
+        {
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "pnl_sol": "300.000000000000",
+          "roi": "0.37500000000000000000",
+          "win_rate": "0.75000000000000000000",
+          "trade_count": 90,
+          "evidence_id": "350647d9-64e8-4286-a198-11baaa5194c7:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+          "rank": 4,
+          "closed_trades": 60,
+          "token_count": 20,
+          "data_coverage": "1.000000000",
+          "reasons": [],
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "win_rate_percent": "75.00"
+        },
+        {
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "pnl_sol": "280.000000000000",
+          "roi": "0.56000000000000000000",
+          "win_rate": "0.72000000000000000000",
+          "trade_count": 80,
+          "evidence_id": "350647d9-64e8-4286-a198-11baaa5194c7:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+          "rank": 5,
+          "closed_trades": 50,
+          "token_count": 18,
+          "data_coverage": "1.000000000",
+          "reasons": [],
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "win_rate_percent": "72.00"
+        }
+      ],
+      "target": null
+    },
+    "analysis": null,
+    "meta": {
+      "chain": "solana",
+      "batch_id": "350647d9-64e8-4286-a198-11baaa5194c7",
+      "as_of": "2026-11-16T00:00:00+00:00",
+      "window_days": 30,
+      "currency": "SOL",
+      "roi_basis": "window_gross_buy_capital",
+      "metric_version": "mock-metrics-v1",
+      "feature_version": "behavior16-log-z-v1",
+      "trace_id": null,
+      "returned_count": 5,
+      "requested_count": 5,
+      "stale": false,
+      "parameter_sources": {},
+      "data_source": "mock_dune",
+      "is_mock": true,
+      "rag_mode": null,
+      "rag_diagnostics": null,
+      "source_request_id": null,
+      "candidate_pool_count": null,
+      "diversity_diagnostics": null
+    },
+    "error": null,
+    "disclaimer": "内容不构成任何投资建议。"
+  },
+  "Q4": {
+    "request_id": "bd289ae4-ff84-40e6-a5a2-31c4f217f996",
+    "session_id": "c1096d84-68c0-41a5-b704-23263a8b96e0",
+    "status": "ok",
+    "code": "OK",
+    "message": "已返回经过SQL核验的结果。",
+    "intent": "similar_wallet",
+    "scenario": "similar_short",
+    "data": {
+      "kind": "similar_wallets",
+      "items": [
+        {
+          "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "explorer_url": "https://explorer.solana.com/address/GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "pnl_sol": "200.000000000000",
+          "roi": "0.33333333333333333333",
+          "win_rate": "0.62000000000000000000",
+          "trade_count": 75,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:30",
+          "rank": 1,
+          "similarity": "0.859468042444842",
+          "cosine_distance": "0.140531957555158"
+        },
+        {
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "pnl_sol": "280.000000000000",
+          "roi": "0.56000000000000000000",
+          "win_rate": "0.72000000000000000000",
+          "trade_count": 80,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+          "rank": 2,
+          "similarity": "0.769498521320057",
+          "cosine_distance": "0.230501478679943"
+        },
+        {
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "pnl_sol": "300.000000000000",
+          "roi": "0.37500000000000000000",
+          "win_rate": "0.75000000000000000000",
+          "trade_count": 90,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+          "rank": 3,
+          "similarity": "0.661427714658381",
+          "cosine_distance": "0.338572285341619"
+        },
+        {
+          "wallet_address": "p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "explorer_url": "https://explorer.solana.com/address/p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "pnl_sol": "60.000000000000",
+          "roi": "0.40000000000000000000",
+          "win_rate": "0.65000000000000000000",
+          "trade_count": 65,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV:30",
+          "rank": 4,
+          "similarity": "0.657806324829443",
+          "cosine_distance": "0.342193675170557"
+        },
+        {
+          "wallet_address": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+          "explorer_url": "https://explorer.solana.com/address/QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+          "pnl_sol": "100.000000000000",
+          "roi": "0.40000000000000000000",
+          "win_rate": "0.60000000000000000000",
+          "trade_count": 45,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF:30",
+          "rank": 5,
+          "similarity": "0.197096483015464",
+          "cosine_distance": "0.802903516984536"
+        }
+      ],
+      "target": {
+        "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+        "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+        "pnl_sol": "420.000000000000",
+        "roi": "0.42000000000000000000",
+        "win_rate": "0.58000000000000000000",
+        "trade_count": 70,
+        "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+      }
+    },
+    "analysis": {
+      "verdict": "undetermined",
+      "summary": "当前候选数量或四项指标不足以确认共同表现，不能据此概括一致交易风格。",
+      "strengths": [],
+      "risks": [],
+      "summary_points": [],
+      "evidence_ids": [
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:30",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF:30",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV:30"
+      ],
+      "limitations": [
+        "仅依据当前候选和历史指标，不解释未经验证的盈利原因，也不预测未来收益。"
+      ]
+    },
+    "meta": {
+      "chain": "solana",
+      "batch_id": "55101852-fe42-40ac-a490-e1d30f0f4f26",
+      "as_of": "2026-11-17T00:00:00+00:00",
+      "window_days": 30,
+      "currency": "SOL",
+      "roi_basis": "window_gross_buy_capital",
+      "metric_version": "mock-metrics-v1",
+      "feature_version": "behavior16-log-z-v1",
+      "trace_id": null,
+      "returned_count": 5,
+      "requested_count": 5,
+      "stale": false,
+      "parameter_sources": {},
+      "data_source": "mock_dune",
+      "is_mock": true,
+      "rag_mode": "baseline",
+      "similarity_basis": "pnl_roi_win_rate_trade_count",
+      "similarity_version": "performance4-log-z-cosine-v1",
+      "rag_diagnostics": null,
+      "source_request_id": null,
+      "candidate_pool_count": null,
+      "diversity_diagnostics": null
+    },
+    "error": null,
+    "disclaimer": "内容不构成任何投资建议。"
+  },
+  "Q5": {
+    "request_id": "30071400-e508-4f1a-8cd8-85d8379c2ff9",
+    "session_id": "c1096d84-68c0-41a5-b704-23263a8b96e0",
+    "status": "ok",
+    "code": "OK",
+    "message": "已返回经过SQL核验的结果。",
+    "intent": "similar_wallet",
+    "scenario": "similar_rerank",
+    "data": {
+      "kind": "similar_wallet_ranking",
+      "items": [
+        {
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "pnl_sol": "300.000000000000",
+          "roi": "0.37500000000000000000",
+          "win_rate": "0.75000000000000000000",
+          "trade_count": 90,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+          "rank": 1,
+          "similarity": "0.661427714658381"
+        },
+        {
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "pnl_sol": "280.000000000000",
+          "roi": "0.56000000000000000000",
+          "win_rate": "0.72000000000000000000",
+          "trade_count": 80,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+          "rank": 2,
+          "similarity": "0.769498521320057"
+        },
+        {
+          "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "explorer_url": "https://explorer.solana.com/address/GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "pnl_sol": "200.000000000000",
+          "roi": "0.33333333333333333333",
+          "win_rate": "0.62000000000000000000",
+          "trade_count": 75,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:30",
+          "rank": 3,
+          "similarity": "0.859468042444842"
+        },
+        {
+          "wallet_address": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+          "explorer_url": "https://explorer.solana.com/address/QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+          "pnl_sol": "100.000000000000",
+          "roi": "0.40000000000000000000",
+          "win_rate": "0.60000000000000000000",
+          "trade_count": 45,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF:30",
+          "rank": 4,
+          "similarity": "0.197096483015464"
+        },
+        {
+          "wallet_address": "p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "explorer_url": "https://explorer.solana.com/address/p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "pnl_sol": "60.000000000000",
+          "roi": "0.40000000000000000000",
+          "win_rate": "0.65000000000000000000",
+          "trade_count": 65,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV:30",
+          "rank": 5,
+          "similarity": "0.657806324829443"
+        }
+      ],
+      "target": null
+    },
+    "analysis": {
+      "verdict": "mixed",
+      "summary": "第一名在原统计窗口的已实现盈亏为300.00 SOL，为本组最高正收益，不能据此推断盈利原因；该钱包的窗口ROI为37.50%，盈利金额排名不等于资金效率排名。",
+      "strengths": [],
+      "risks": [],
+      "summary_points": [],
+      "evidence_ids": [
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30"
+      ],
+      "limitations": [
+        "仅依据当前候选和历史指标，不解释未经验证的盈利原因，也不预测未来收益。"
+      ]
+    },
+    "meta": {
+      "chain": "solana",
+      "batch_id": "55101852-fe42-40ac-a490-e1d30f0f4f26",
+      "as_of": "2026-11-17T00:00:00+00:00",
+      "window_days": 30,
+      "currency": "SOL",
+      "roi_basis": "window_gross_buy_capital",
+      "metric_version": "mock-metrics-v1",
+      "feature_version": "behavior16-log-z-v1",
+      "trace_id": null,
+      "returned_count": 5,
+      "requested_count": 5,
+      "stale": false,
+      "parameter_sources": {},
+      "data_source": "mock_dune",
+      "is_mock": true,
+      "rag_mode": "baseline",
+      "similarity_basis": "pnl_roi_win_rate_trade_count",
+      "similarity_version": "performance4-log-z-cosine-v1",
+      "rag_diagnostics": null,
+      "source_request_id": "bd289ae4-ff84-40e6-a5a2-31c4f217f996",
+      "candidate_pool_count": null,
+      "diversity_diagnostics": null
+    },
+    "error": null,
+    "disclaimer": "内容不构成任何投资建议。"
+  },
+  "Q6": {
+    "request_id": "fdd1d234-e98d-4cb0-9cd8-da2543308e16",
+    "session_id": "c1096d84-68c0-41a5-b704-23263a8b96e0",
+    "status": "ok",
+    "code": "OK",
+    "message": "已返回经过SQL核验的结果。",
+    "intent": "similar_wallet",
+    "scenario": "similar_steady",
+    "data": {
+      "kind": "similar_wallets",
+      "items": [
+        {
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "pnl_sol": "1500.000000000000",
+          "roi": "1.8750000000000000",
+          "win_rate": "0.75000000000000000000",
+          "trade_count": 90,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:180",
+          "rank": 1,
+          "similarity": "0.886848630420478",
+          "cosine_distance": "0.113151369579522"
+        },
+        {
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "pnl_sol": "280.000000000000",
+          "roi": "0.56000000000000000000",
+          "win_rate": "0.72000000000000000000",
+          "trade_count": 80,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:180",
+          "rank": 2,
+          "similarity": "0.539550808228201",
+          "cosine_distance": "0.460449191771799"
+        },
+        {
+          "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "explorer_url": "https://explorer.solana.com/address/GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+          "pnl_sol": "200.000000000000",
+          "roi": "0.33333333333333333333",
+          "win_rate": "0.62000000000000000000",
+          "trade_count": 75,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:180",
+          "rank": 3,
+          "similarity": "0.242203623726787",
+          "cosine_distance": "0.757796376273213"
+        },
+        {
+          "wallet_address": "p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "explorer_url": "https://explorer.solana.com/address/p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+          "pnl_sol": "60.000000000000",
+          "roi": "0.40000000000000000000",
+          "win_rate": "0.65000000000000000000",
+          "trade_count": 65,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV:180",
+          "rank": 4,
+          "similarity": "-0.166414366781598",
+          "cosine_distance": "1.1664143667816"
+        },
+        {
+          "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "explorer_url": "https://explorer.solana.com/address/LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "pnl_sol": "150.000000000000",
+          "roi": "0.33333333333333333333",
+          "win_rate": "0.80000000000000000000",
+          "trade_count": 55,
+          "evidence_id": "55101852-fe42-40ac-a490-e1d30f0f4f26:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:180",
+          "rank": 5,
+          "similarity": "-0.273704778423216",
+          "cosine_distance": "1.27370477842322"
+        }
+      ],
+      "target": null
+    },
+    "analysis": {
+      "verdict": "undetermined",
+      "summary": "当前候选数量或四项指标不足以确认共同表现，不能据此概括一致交易风格。",
+      "strengths": [],
+      "risks": [],
+      "summary_points": [],
+      "evidence_ids": [
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:180",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:180",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq:180",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:180",
+        "55101852-fe42-40ac-a490-e1d30f0f4f26:p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV:180"
+      ],
+      "limitations": [
+        "仅依据当前候选和历史指标，不解释未经验证的盈利原因，也不预测未来收益。"
+      ]
+    },
+    "meta": {
+      "chain": "solana",
+      "batch_id": "55101852-fe42-40ac-a490-e1d30f0f4f26",
+      "as_of": "2026-11-17T00:00:00+00:00",
+      "window_days": 180,
+      "currency": "SOL",
+      "roi_basis": "window_gross_buy_capital",
+      "metric_version": "mock-metrics-v1",
+      "feature_version": "behavior16-log-z-v1",
+      "trace_id": null,
+      "returned_count": 5,
+      "requested_count": 5,
+      "stale": false,
+      "parameter_sources": {},
+      "data_source": "mock_dune",
+      "is_mock": true,
+      "rag_mode": "baseline",
+      "similarity_basis": "pnl_roi_win_rate_trade_count",
+      "similarity_version": "performance4-log-z-cosine-v1",
+      "rag_diagnostics": null,
+      "source_request_id": null,
+      "candidate_pool_count": null,
+      "diversity_diagnostics": null
+    },
+    "error": null,
+    "disclaimer": "内容不构成任何投资建议。"
+  },
+  "Q7": {
+    "request_id": "52d07c3b-59f0-469c-9f56-bdc169f61653",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51",
+    "status": "ok",
+    "code": "OK",
+    "message": "以下是本系统交易指标的含义。",
+    "intent": "metric_explain",
+    "scenario": "metric_definitions",
+    "data": {
+      "kind": "metric_definitions",
+      "items": [
+        {
+          "code": "pnl",
+          "name": "PnL（已实现盈亏）",
+          "meaning": "本系统指统计窗口内已实现的盈利或亏损，按约定成本和交易费用口径计算，单位为SOL；正数表示盈利，负数表示亏损，不包含未平仓持仓的浮动盈亏。"
+        },
+        {
+          "code": "win_rate",
+          "name": "胜率",
+          "meaning": "盈利平仓数 ÷（盈利平仓数＋亏损平仓数），通常用百分比表示；零收益平仓不计入分母，没有有效平仓样本时无法计算。胜率高不一定意味着总盈亏为正。"
+        },
+        {
+          "code": "roi",
+          "name": "ROI（投资回报率）",
+          "meaning": "本系统为统计窗口内的已实现盈亏 ÷ 窗口有效买入本金，通常用百分比表示；本金为0时无法计算。它不是年化收益率，也不代表未平仓持仓的收益。"
+        },
+        {
+          "code": "trade_count",
+          "name": "交易次数",
+          "meaning": "统计窗口内有效买卖交易事件的数量，买入和卖出分别计数；它不等于交易币种数、盈利次数或已平仓交易数。"
+        }
+      ],
+      "target": null
+    },
+    "analysis": null,
+    "meta": {
+      "chain": "solana",
+      "batch_id": null,
+      "as_of": null,
+      "window_days": null,
+      "currency": "SOL",
+      "roi_basis": "window_gross_buy_capital",
+      "metric_version": null,
+      "feature_version": null,
+      "trace_id": null,
+      "returned_count": 4,
+      "requested_count": 4,
+      "stale": false,
+      "parameter_sources": {},
+      "data_source": "project_metric_glossary_v1",
+      "is_mock": false,
+      "rag_mode": null,
+      "similarity_basis": null,
+      "similarity_version": null,
+      "rag_diagnostics": null,
+      "source_request_id": null,
+      "candidate_pool_count": null,
+      "diversity_diagnostics": null
+    },
+    "error": null,
+    "disclaimer": "内容不构成任何投资建议。"
+  },
+  "Q8": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_profile",
+      "items": [
+        {
+          "roi": "0.42000000000000000000",
+          "pnl_sol": "420.000000000000",
+          "win_rate": "0.58000000000000000000",
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+          "trade_count": 70,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "ec7c2d2dc0c24507a3ac138215f31a9d",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": 180,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 1,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 1,
+      "parameter_sources": {
+        "window_days": "explicit"
+      },
+      "answer_policy": "profile-four-metrics-three-sentences-v1"
+    },
+    "error": null,
+    "intent": "wallet_evaluate",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": {
+      "risks": [],
+      "summary": "最近180天，该钱包已实现盈亏为420.000000000000 SOL，ROI为42.00%。该钱包胜率为58.00%，有效交易次数为70次。这四项指标仅反映历史交易表现，不能据此判断未来收益或交易风格。",
+      "verdict": "mixed",
+      "strengths": [],
+      "limitations": [],
+      "evidence_ids": [
+        "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+      ],
+      "summary_points": [
+        {
+          "category": "performance",
+          "text": "最近180天，该钱包已实现盈亏为420.000000000000 SOL，ROI为42.00%",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        },
+        {
+          "category": "activity",
+          "text": "该钱包胜率为58.00%，有效交易次数为70次",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        },
+        {
+          "category": "caution",
+          "text": "这四项指标仅反映历史交易表现，不能据此判断未来收益或交易风格",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        }
+      ]
+    },
+    "scenario": "wallet_profile",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "b1d0f8fb-c500-4df3-ad33-19f3535be982",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  },
+  "Q9": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_watchlist",
+      "items": [
+        {
+          "roi": "0.37500000000000000000",
+          "rank": 1,
+          "pnl_sol": "300.000000000000",
+          "reasons": [
+            "CURRENT_SNAPSHOT",
+            "PNL_POSITIVE",
+            "WIN_RATE_GT_70_PERCENT",
+            "TRADE_COUNT_GTE_2"
+          ],
+          "win_rate": "0.75000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR:30",
+          "trade_count": 90,
+          "explorer_url": "https://explorer.solana.com/address/8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+          "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+        },
+        {
+          "roi": "0.56000000000000000000",
+          "rank": 2,
+          "pnl_sol": "280.000000000000",
+          "reasons": [
+            "CURRENT_SNAPSHOT",
+            "PNL_POSITIVE",
+            "WIN_RATE_GT_70_PERCENT",
+            "TRADE_COUNT_GTE_2"
+          ],
+          "win_rate": "0.72000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8:30",
+          "trade_count": 80,
+          "explorer_url": "https://explorer.solana.com/address/CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+          "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8"
+        },
+        {
+          "roi": "0.33333333333333333333",
+          "rank": 3,
+          "pnl_sol": "150.000000000000",
+          "reasons": [
+            "CURRENT_SNAPSHOT",
+            "PNL_POSITIVE",
+            "WIN_RATE_GT_70_PERCENT",
+            "TRADE_COUNT_GTE_2"
+          ],
+          "win_rate": "0.80000000000000000000",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY:30",
+          "trade_count": 55,
+          "explorer_url": "https://explorer.solana.com/address/LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+          "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY"
+        },
+        {
+          "roi": null,
+          "rank": 4,
+          "pnl_sol": "80.000000000000",
+          "reasons": [
+            "CURRENT_SNAPSHOT",
+            "PNL_POSITIVE",
+            "WIN_RATE_GT_70_PERCENT",
+            "TRADE_COUNT_GTE_2"
+          ],
+          "win_rate": "0.83333333333333333333",
+          "risk_codes": [
+            "HISTORICAL_NOT_PREDICTIVE"
+          ],
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx:30",
+          "trade_count": 32,
+          "explorer_url": "https://explorer.solana.com/address/US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "wallet_address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx"
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "0064440940514096866d2a7480b28e06",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": 30,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 4,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 10,
+      "parameter_sources": {},
+      "answer_policy": "filtered-watchlist-four-metrics-v1",
+      "source_request_id": null,
+      "candidate_pool_count": null
+    },
+    "error": null,
+    "intent": "rank_query",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": null,
+    "scenario": "filtered_watchlist",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "52a70e88-bf13-418d-b451-9449670be574",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  },
+  "LEGACY_COMPARE": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_period_comparison",
+      "items": [
+        {
+          "roi": "0.42000000000000000000",
+          "pnl_sol": "420.000000000000",
+          "win_rate": "0.58000000000000000000",
+          "available": true,
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+          "trade_count": 70,
+          "window_days": 30,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "data_coverage": "1.000000000",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "missing_reasons": []
+        },
+        {
+          "roi": "1.1000000000000000",
+          "pnl_sol": "1100.000000000000",
+          "win_rate": "0.58000000000000000000",
+          "available": true,
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:180",
+          "trade_count": 70,
+          "window_days": 180,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "data_coverage": "1.000000000",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "missing_reasons": []
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "2fbe777520c64a969eeef8b6be3a3584",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": null,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 2,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 2,
+      "parameter_sources": {}
+    },
+    "error": null,
+    "intent": "rank_query",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": {
+      "risks": [
+        {
+          "text": "历史表现不代表未来收益，应同时关注数据覆盖与样本局限。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        },
+        {
+          "text": "历史表现不代表未来收益，应同时关注数据覆盖与样本局限。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:180"
+          ]
+        }
+      ],
+      "summary": "近30天已实现盈亏为420.00 SOL，近180天为1100.00 SOL；两者差值（30D减180D）为-680.00 SOL。窗口长度不同，不能据此判断收益稳定性。 近30天已实现盈亏为420.00 SOL，近180天为1100.00 SOL；两者差值（30D减180D）为-680.00 SOL。窗口长度不同，不能据此判断收益稳定性。",
+      "verdict": "mixed",
+      "strengths": [
+        {
+          "text": "窗口30天的已实现盈亏为420.00 SOL，为正收益。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        },
+        {
+          "text": "窗口180天的已实现盈亏为1100.00 SOL，为正收益。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:180"
+          ]
+        }
+      ],
+      "limitations": [],
+      "evidence_ids": [
+        "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+        "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:180"
+      ],
+      "summary_points": []
+    },
+    "scenario": "wallet_period_compare",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "d040b934-c874-4f41-b6ce-bb39f65aad89",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  },
+  "LEGACY_PERFORMANCE": {
+    "code": "OK",
+    "data": {
+      "kind": "wallet_evaluation",
+      "items": [
+        {
+          "roi": "0.42000000000000000000",
+          "pnl_sol": "420.000000000000",
+          "features": [
+            {
+              "name": "daily_trade_frequency",
+              "unit": "events_per_day",
+              "value": "2.333333333333",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "active_day_ratio",
+              "unit": "ratio",
+              "value": "0.500000000000",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "median_holding",
+              "unit": "seconds",
+              "value": "11",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "p90_holding",
+              "unit": "seconds",
+              "value": "21",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "median_buy",
+              "unit": "SOL",
+              "value": "31",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "p90_buy",
+              "unit": "SOL",
+              "value": "61",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "token_diversity",
+              "unit": "tokens",
+              "value": "34",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "top_token_weight",
+              "unit": "ratio",
+              "value": "0.25",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "net_win_rate",
+              "unit": "ratio",
+              "value": "0.580000000000",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "roi",
+              "unit": "ratio",
+              "value": "0.420000000000",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "daily_pnl_stddev",
+              "unit": "SOL",
+              "value": "9",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "drawdown_to_capital",
+              "unit": "ratio",
+              "value": "0.1",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "sell_buy_ratio",
+              "unit": "ratio",
+              "value": "4",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "interval_variation",
+              "unit": "ratio",
+              "value": "5",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "hour_entropy",
+              "unit": "ratio",
+              "value": "2.1",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            },
+            {
+              "name": "same_slot_ratio",
+              "unit": "ratio",
+              "value": "0.05",
+              "source": "database",
+              "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+            }
+          ],
+          "win_rate": "0.58000000000000000000",
+          "evidence_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30",
+          "token_count": 34,
+          "trade_count": 70,
+          "explorer_url": "https://explorer.solana.com/address/4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+          "closed_trades": 50,
+          "data_coverage": "1.000000000",
+          "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+        }
+      ]
+    },
+    "meta": {
+      "as_of": "2026-11-01T00:00:00+00:00",
+      "chain": "solana",
+      "stale": false,
+      "is_mock": true,
+      "batch_id": "fb740824-4a1a-4e0c-9335-bcbc5d494e77",
+      "currency": "SOL",
+      "trace_id": "c4458036847b46e7b9bb405da9a411b0",
+      "roi_basis": "window_gross_buy_capital",
+      "data_source": "mock_dune",
+      "window_days": 30,
+      "metric_version": "mock-metrics-v1",
+      "returned_count": 1,
+      "feature_version": "behavior16-log-z-v1",
+      "requested_count": 1,
+      "parameter_sources": {
+        "window_days": "explicit"
+      }
+    },
+    "error": null,
+    "intent": "wallet_evaluate",
+    "status": "ok",
+    "message": "已返回经过SQL核验的结果。",
+    "analysis": {
+      "risks": [
+        {
+          "text": "历史表现不代表未来收益，应同时关注数据覆盖与样本局限。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        }
+      ],
+      "summary": "窗口30天的已实现盈亏为420.00 SOL，为正收益。 窗口30天的ROI为42.00%，口径为窗口累计买入本金。",
+      "verdict": "mixed",
+      "strengths": [
+        {
+          "text": "窗口30天的已实现盈亏为420.00 SOL，为正收益。",
+          "evidence_ids": [
+            "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+          ]
+        }
+      ],
+      "limitations": [],
+      "evidence_ids": [
+        "fb740824-4a1a-4e0c-9335-bcbc5d494e77:4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi:30"
+      ],
+      "summary_points": []
+    },
+    "scenario": "performance",
+    "disclaimer": "内容不构成任何投资建议。",
+    "request_id": "52d07c3b-59f0-469c-9f56-bdc169f61653",
+    "session_id": "483373a1-916a-474f-94b0-2eed0090cc51"
+  }
+}

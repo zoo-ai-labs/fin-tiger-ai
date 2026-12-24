@@ -1,0 +1,66 @@
+# Dependencies and generated files
+**/.venv/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+**/*.egg-info/
+**/build/
+**/dist/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage*
+**/htmlcov/
+.DS_Store
+*.log
+**/vite.config.*.timestamp-*
+
+# Local secrets; only reviewed examples are publishable.
+**/.env*
+!**/.env.example
+!**/.env.*.example
+**/*.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local reports and personal assignment material.
+**/logs/
+**/reports/
+**/output/
+**/outputs/
+**/tmp/
+**/docs/individual assignment/
+
+# Frontend is contributed separately by its original author.
+# Remove this rule in the frontend author's PR before adding its source.
+/front-tiger-ai/
+
+# Local credential stores and private keys
+**/.aws/
+**/.ssh/
+**/secrets/
+**/.npmrc
+**/.pypirc
+**/.netrc
+**/.pgpass
+**/.git-credentials
+**/id_rsa
+**/id_ed25519
+*.jks
+*.keystore
+
+# Historical editor/source backups
+*.before-*
+*.bak
+*.backup
+*~
+
+# Local database files and exports (SQL source remains publishable)
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+**/backups/
+**/exports/

@@ -1,0 +1,9 @@
+-r data_etl/requirements.lock
+-r smart_money_agent/requirements.lock
+pytest==9.2.0
+pytest-asyncio==1.4.1
+pytest-cov==7.1.0
+ruff==0.17.3
+respx==0.23.1
+setuptools==84.2.1
+wheel==0.48.0

@@ -1,0 +1,1390 @@
+[
+  {
+    "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "window_days": 30,
+    "realized_pnl_sol": "420",
+    "invested_capital_sol": "1000",
+    "winning_closes": 29,
+    "losing_closes": 21,
+    "breakeven_closes": 0,
+    "trade_count": 70,
+    "token_count": 34,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "2.333333333333",
+        "0.500000000000",
+        "11",
+        "21",
+        "31",
+        "61",
+        "34",
+        "0.25",
+        "0.580000000000",
+        "0.420000000000",
+        "9",
+        "0.1",
+        "4",
+        "5",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "window_days": 180,
+    "realized_pnl_sol": "1100",
+    "invested_capital_sol": "1000",
+    "winning_closes": 29,
+    "losing_closes": 21,
+    "breakeven_closes": 0,
+    "trade_count": 70,
+    "token_count": 34,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.388888888889",
+        "0.083333333333",
+        "11",
+        "21",
+        "31",
+        "61",
+        "34",
+        "0.25",
+        "0.580000000000",
+        "1.100000000000",
+        "9",
+        "0.1",
+        "4",
+        "5",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+    "window_days": 30,
+    "realized_pnl_sol": "300",
+    "invested_capital_sol": "800",
+    "winning_closes": 45,
+    "losing_closes": 15,
+    "breakeven_closes": 0,
+    "trade_count": 90,
+    "token_count": 20,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "3.000000000000",
+        "0.500000000000",
+        "12",
+        "22",
+        "32",
+        "62",
+        "20",
+        "0.25",
+        "0.750000000000",
+        "0.375000000000",
+        "10",
+        "0.1",
+        "5",
+        "6",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+    "window_days": 180,
+    "realized_pnl_sol": "1500",
+    "invested_capital_sol": "800",
+    "winning_closes": 45,
+    "losing_closes": 15,
+    "breakeven_closes": 0,
+    "trade_count": 90,
+    "token_count": 20,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.500000000000",
+        "0.083333333333",
+        "12",
+        "22",
+        "32",
+        "62",
+        "20",
+        "0.25",
+        "0.750000000000",
+        "1.875000000000",
+        "10",
+        "0.1",
+        "5",
+        "6",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+    "window_days": 30,
+    "realized_pnl_sol": "280",
+    "invested_capital_sol": "500",
+    "winning_closes": 36,
+    "losing_closes": 14,
+    "breakeven_closes": 0,
+    "trade_count": 80,
+    "token_count": 18,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "2.666666666667",
+        "0.500000000000",
+        "13",
+        "23",
+        "33",
+        "63",
+        "18",
+        "0.25",
+        "0.720000000000",
+        "0.560000000000",
+        "11",
+        "0.1",
+        "6",
+        "7",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8",
+    "window_days": 180,
+    "realized_pnl_sol": "280",
+    "invested_capital_sol": "500",
+    "winning_closes": 36,
+    "losing_closes": 14,
+    "breakeven_closes": 0,
+    "trade_count": 80,
+    "token_count": 18,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.444444444444",
+        "0.083333333333",
+        "13",
+        "23",
+        "33",
+        "63",
+        "18",
+        "0.25",
+        "0.720000000000",
+        "0.560000000000",
+        "11",
+        "0.1",
+        "6",
+        "7",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+    "window_days": 30,
+    "realized_pnl_sol": "200",
+    "invested_capital_sol": "600",
+    "winning_closes": 31,
+    "losing_closes": 19,
+    "breakeven_closes": 0,
+    "trade_count": 75,
+    "token_count": 15,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "2.500000000000",
+        "0.500000000000",
+        "14",
+        "24",
+        "34",
+        "64",
+        "15",
+        "0.25",
+        "0.620000000000",
+        "0.333333333333",
+        "12",
+        "0.1",
+        "7",
+        "8",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "GgBaCs3NCBuZN12kCJgAW63ydqohFkHEdfdEXBPzLHq",
+    "window_days": 180,
+    "realized_pnl_sol": "200",
+    "invested_capital_sol": "600",
+    "winning_closes": 31,
+    "losing_closes": 19,
+    "breakeven_closes": 0,
+    "trade_count": 75,
+    "token_count": 15,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.416666666667",
+        "0.083333333333",
+        "14",
+        "24",
+        "34",
+        "64",
+        "15",
+        "0.25",
+        "0.620000000000",
+        "0.333333333333",
+        "12",
+        "0.1",
+        "7",
+        "8",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+    "window_days": 30,
+    "realized_pnl_sol": "150",
+    "invested_capital_sol": "450",
+    "winning_closes": 24,
+    "losing_closes": 6,
+    "breakeven_closes": 0,
+    "trade_count": 55,
+    "token_count": 12,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "1.833333333333",
+        "0.500000000000",
+        "15",
+        "25",
+        "35",
+        "65",
+        "12",
+        "0.25",
+        "0.800000000000",
+        "0.333333333333",
+        "13",
+        "0.1",
+        "8",
+        "9",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "LbUiWL3xVV8hTFYBVdbTNrpDo41NKS6o3LHHuDzjfcY",
+    "window_days": 180,
+    "realized_pnl_sol": "150",
+    "invested_capital_sol": "450",
+    "winning_closes": 24,
+    "losing_closes": 6,
+    "breakeven_closes": 0,
+    "trade_count": 55,
+    "token_count": 12,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.305555555556",
+        "0.083333333333",
+        "15",
+        "25",
+        "35",
+        "65",
+        "12",
+        "0.25",
+        "0.800000000000",
+        "0.333333333333",
+        "13",
+        "0.1",
+        "8",
+        "9",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+    "window_days": 30,
+    "realized_pnl_sol": "100",
+    "invested_capital_sol": "250",
+    "winning_closes": 18,
+    "losing_closes": 12,
+    "breakeven_closes": 0,
+    "trade_count": 45,
+    "token_count": 8,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "1.500000000000",
+        "0.500000000000",
+        "16",
+        "26",
+        "36",
+        "66",
+        "8",
+        "0.25",
+        "0.600000000000",
+        "0.400000000000",
+        "14",
+        "0.1",
+        "9",
+        "10",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+    "window_days": 180,
+    "realized_pnl_sol": "100",
+    "invested_capital_sol": "250",
+    "winning_closes": 18,
+    "losing_closes": 12,
+    "breakeven_closes": 0,
+    "trade_count": 45,
+    "token_count": 8,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.250000000000",
+        "0.083333333333",
+        "16",
+        "26",
+        "36",
+        "66",
+        "8",
+        "0.25",
+        "0.600000000000",
+        "0.400000000000",
+        "14",
+        "0.1",
+        "9",
+        "10",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+    "window_days": 30,
+    "realized_pnl_sol": "80",
+    "invested_capital_sol": "0",
+    "winning_closes": 10,
+    "losing_closes": 2,
+    "breakeven_closes": 1,
+    "trade_count": 32,
+    "token_count": 10,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "DENOMINATOR_UNAVAILABLE"
+      ]
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+    "window_days": 180,
+    "realized_pnl_sol": "80",
+    "invested_capital_sol": "0",
+    "winning_closes": 10,
+    "losing_closes": 2,
+    "breakeven_closes": 1,
+    "trade_count": 32,
+    "token_count": 10,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "DENOMINATOR_UNAVAILABLE"
+      ]
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf",
+    "window_days": 30,
+    "realized_pnl_sol": "50",
+    "invested_capital_sol": "500",
+    "winning_closes": 0,
+    "losing_closes": 0,
+    "breakeven_closes": 3,
+    "trade_count": 30,
+    "token_count": 5,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "no_complete_behavior_vector"
+      ]
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf",
+    "window_days": 180,
+    "realized_pnl_sol": "50",
+    "invested_capital_sol": "500",
+    "winning_closes": 0,
+    "losing_closes": 0,
+    "breakeven_closes": 3,
+    "trade_count": 30,
+    "token_count": 5,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "no_complete_behavior_vector"
+      ]
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN",
+    "window_days": 30,
+    "realized_pnl_sol": "-30",
+    "invested_capital_sol": "200",
+    "winning_closes": 4,
+    "losing_closes": 16,
+    "breakeven_closes": 0,
+    "trade_count": 40,
+    "token_count": 6,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "1.333333333333",
+        "0.500000000000",
+        "19",
+        "29",
+        "39",
+        "69",
+        "6",
+        "0.25",
+        "0.200000000000",
+        "-0.150000000000",
+        "17",
+        "0.1",
+        "12",
+        "13",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN",
+    "window_days": 180,
+    "realized_pnl_sol": "-30",
+    "invested_capital_sol": "200",
+    "winning_closes": 4,
+    "losing_closes": 16,
+    "breakeven_closes": 0,
+    "trade_count": 40,
+    "token_count": 6,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.222222222222",
+        "0.083333333333",
+        "19",
+        "29",
+        "39",
+        "69",
+        "6",
+        "0.25",
+        "0.200000000000",
+        "-0.150000000000",
+        "17",
+        "0.1",
+        "12",
+        "13",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5",
+    "window_days": 30,
+    "realized_pnl_sol": "20",
+    "invested_capital_sol": "100",
+    "winning_closes": 16,
+    "losing_closes": 4,
+    "breakeven_closes": 0,
+    "trade_count": 20,
+    "token_count": 4,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.666666666667",
+        "0.500000000000",
+        "20",
+        "30",
+        "40",
+        "70",
+        "4",
+        "0.25",
+        "0.800000000000",
+        "0.200000000000",
+        "18",
+        "0.1",
+        "13",
+        "14",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5",
+    "window_days": 180,
+    "realized_pnl_sol": "20",
+    "invested_capital_sol": "100",
+    "winning_closes": 16,
+    "losing_closes": 4,
+    "breakeven_closes": 0,
+    "trade_count": 20,
+    "token_count": 4,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.111111111111",
+        "0.083333333333",
+        "20",
+        "30",
+        "40",
+        "70",
+        "4",
+        "0.25",
+        "0.800000000000",
+        "0.200000000000",
+        "18",
+        "0.1",
+        "13",
+        "14",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+    "window_days": 30,
+    "realized_pnl_sol": "9999",
+    "invested_capital_sol": "1000",
+    "winning_closes": 80,
+    "losing_closes": 5,
+    "breakeven_closes": 0,
+    "trade_count": 100,
+    "token_count": 30,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": false,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "blocked": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "3.333333333333",
+        "0.500000000000",
+        "21",
+        "31",
+        "41",
+        "71",
+        "30",
+        "0.25",
+        "0.941176470588",
+        "9.999000000000",
+        "19",
+        "0.1",
+        "14",
+        "15",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": [
+      "blocked"
+    ]
+  },
+  {
+    "wallet_address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+    "window_days": 180,
+    "realized_pnl_sol": "9999",
+    "invested_capital_sol": "1000",
+    "winning_closes": 80,
+    "losing_closes": 5,
+    "breakeven_closes": 0,
+    "trade_count": 100,
+    "token_count": 30,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": false,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "blocked": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.555555555556",
+        "0.083333333333",
+        "21",
+        "31",
+        "41",
+        "71",
+        "30",
+        "0.25",
+        "0.941176470588",
+        "9.999000000000",
+        "19",
+        "0.1",
+        "14",
+        "15",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": [
+      "blocked"
+    ]
+  },
+  {
+    "wallet_address": "p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+    "window_days": 30,
+    "realized_pnl_sol": "60",
+    "invested_capital_sol": "150",
+    "winning_closes": 26,
+    "losing_closes": 14,
+    "breakeven_closes": 0,
+    "trade_count": 65,
+    "token_count": 12,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "2.166666666667",
+        "0.500000000000",
+        "22",
+        "32",
+        "42",
+        "72",
+        "12",
+        "0.25",
+        "0.650000000000",
+        "0.400000000000",
+        "20",
+        "0.1",
+        "15",
+        "16",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV",
+    "window_days": 180,
+    "realized_pnl_sol": "60",
+    "invested_capital_sol": "150",
+    "winning_closes": 26,
+    "losing_closes": 14,
+    "breakeven_closes": 0,
+    "trade_count": 65,
+    "token_count": 12,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "0.361111111111",
+        "0.083333333333",
+        "22",
+        "32",
+        "42",
+        "72",
+        "12",
+        "0.25",
+        "0.650000000000",
+        "0.400000000000",
+        "20",
+        "0.1",
+        "15",
+        "16",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "swqrv48gsrwpBFbftEwnP2vB4jckpvfGJfXkwaniLCC",
+    "window_days": 30,
+    "realized_pnl_sol": "40",
+    "invested_capital_sol": "100",
+    "winning_closes": 20,
+    "losing_closes": 10,
+    "breakeven_closes": 0,
+    "trade_count": 50,
+    "token_count": 8,
+    "active_days": 15,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": [
+        "1.666666666667",
+        "0.500000000000",
+        "23",
+        "33",
+        "43",
+        "73",
+        "8",
+        "0.25",
+        "0.666666666667",
+        "0.400000000000",
+        "21",
+        "0.1",
+        "16",
+        "17",
+        "2.1",
+        "0.05"
+      ],
+      "missing_reasons": []
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "ws91DX9HBAAxGW77BZs5FogRDwpRtcUpiLBpKdPTfWu",
+    "window_days": 30,
+    "realized_pnl_sol": "0",
+    "invested_capital_sol": "0",
+    "winning_closes": 0,
+    "losing_closes": 0,
+    "breakeven_closes": 0,
+    "trade_count": 0,
+    "token_count": 0,
+    "active_days": 0,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "no_complete_behavior_vector"
+      ]
+    },
+    "exclusion_reasons": []
+  },
+  {
+    "wallet_address": "ws91DX9HBAAxGW77BZs5FogRDwpRtcUpiLBpKdPTfWu",
+    "window_days": 180,
+    "realized_pnl_sol": "0",
+    "invested_capital_sol": "0",
+    "winning_closes": 0,
+    "losing_closes": 0,
+    "breakeven_closes": 0,
+    "trade_count": 0,
+    "token_count": 0,
+    "active_days": 0,
+    "data_coverage": "1.0",
+    "eligible": true,
+    "labels": {
+      "short_term": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      },
+      "steady": {
+        "confidence": "0.95",
+        "evidence": [
+          "synthetic fixture, not chain evidence"
+        ],
+        "label_version": "mock-label-v1",
+        "source_updated_at": "2026-10-01T00:00:00Z"
+      }
+    },
+    "features": {
+      "vector_inputs": null,
+      "missing_reasons": [
+        "no_complete_behavior_vector"
+      ]
+    },
+    "exclusion_reasons": []
+  }
+]

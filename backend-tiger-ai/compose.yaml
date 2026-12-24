@@ -1,0 +1,85 @@
+# Local mock deployment. Every application attaches only to an internal network.
+# Run migration and ETL explicitly; starting an API never runs DDL or contacts Dune.
+name: smart-money-mock
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg16
+    environment:
+      POSTGRES_DB: smart_money
+      POSTGRES_USER: sm_admin
+      POSTGRES_PASSWORD: ${SM_DB_ADMIN_PASSWORD:?Run python deploy/dev_env.py first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:${SM_DB_PORT:-54329}:5432"
+    volumes:
+      - mock-postgres:/var/lib/postgresql/data
+    networks: [mock-internal]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U sm_admin -d smart_money"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      dockerfile: smart_money_agent/Dockerfile
+    profiles: [tools]
+    command: [python, /app/deploy/migrate.py]
+    environment:
+      SM_MIGRATION_DSN: postgresql://sm_admin:${SM_DB_ADMIN_PASSWORD:?required}@db:5432/smart_money
+      SM_READER_PASSWORD: ${SM_READER_PASSWORD:?required}
+      SM_ETL_PASSWORD: ${SM_ETL_PASSWORD:?required}
+      SM_SESSION_PASSWORD: ${SM_SESSION_PASSWORD:?required}
+      SM_EVAL_PASSWORD: ${SM_EVAL_PASSWORD:?required}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [mock-internal]
+  etl:
+    build:
+      context: .
+      dockerfile: data_etl/Dockerfile
+    profiles: [tools]
+    environment:
+      ETL_DATABASE_DSN: postgresql://sm_mock_etl:${SM_ETL_PASSWORD:?required}@db:5432/smart_money
+      ETL_SOURCE_MODE: mock
+      ETL_ALLOW_LIVE_DUNE: "false"
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [mock-internal]
+    init: true
+  agent:
+    build:
+      context: .
+      dockerfile: smart_money_agent/Dockerfile
+    environment:
+      AGENT_ENVIRONMENT: dev
+      AGENT_DEMO_MODE: ${AGENT_DEMO_MODE:-false}
+      AGENT_INPUT_GUARD_ENABLED: ${AGENT_INPUT_GUARD_ENABLED:-true}
+      AGENT_UNKNOWN_FALLBACK_ENABLED: ${AGENT_UNKNOWN_FALLBACK_ENABLED:-true}
+      AGENT_RAG_OPTIMIZATION_ENABLED: ${AGENT_RAG_OPTIMIZATION_ENABLED:-false}
+      AGENT_SNAPSHOT_FRESHNESS_CHECK_ENABLED: ${AGENT_SNAPSHOT_FRESHNESS_CHECK_ENABLED:-true}
+      AGENT_RAG_MODE: ${AGENT_RAG_MODE:-baseline}
+      AGENT_RAG_CANDIDATE_LIMIT: ${AGENT_RAG_CANDIDATE_LIMIT:-20}
+      AGENT_RAG_MIN_STYLE_SIMILARITY: ${AGENT_RAG_MIN_STYLE_SIMILARITY:-0.35}
+      AGENT_READER_DSN: postgresql://sm_mock_reader:${SM_READER_PASSWORD:?required}@db:5432/smart_money
+      AGENT_SESSION_DSN: postgresql://sm_mock_session:${SM_SESSION_PASSWORD:?required}@db:5432/smart_money
+      AGENT_MODEL_MODE: mock
+      AGENT_API_KEYS: ${AGENT_API_KEYS:?required}
+      AGENT_READY_KEY: ${AGENT_READY_KEY:?required}
+      AGENT_LANGFUSE_ENABLED: ${AGENT_LANGFUSE_ENABLED:-false}
+      AGENT_LANGFUSE_HOST: ${AGENT_LANGFUSE_HOST:-${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}}
+      AGENT_LANGFUSE_PUBLIC_KEY: ${AGENT_LANGFUSE_PUBLIC_KEY:-${LANGFUSE_PUBLIC_KEY:-}}
+      AGENT_LANGFUSE_SECRET_KEY: ${AGENT_LANGFUSE_SECRET_KEY:-${LANGFUSE_SECRET_KEY:-}}
+    depends_on:
+      db: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [mock-internal]
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+networks:
+  mock-internal:
+    internal: true
+volumes:
+  mock-postgres:

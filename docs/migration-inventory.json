@@ -1,0 +1,18 @@
+{
+  "product": "FinTiger AI",
+  "repository": "fin-tiger-ai",
+  "source_mapping": {
+    "smart-money": "backend-tiger-ai",
+    "chatbot": "front-tiger-ai"
+  },
+  "rewritten_document_paths": [
+    "backend-tiger-ai/README.md",
+    "backend-tiger-ai/data_etl/README.md",
+    "backend-tiger-ai/docs/Web3聪明钱本地开发环境搭建指南.md",
+    "backend-tiger-ai/docs/ten_question_evaluation.md",
+    "backend-tiger-ai/docs/design.md",
+    "backend-tiger-ai/docs/repeat_monitoring.md"
+  ],
+  "runtime_dependencies_copied": false,
+  "database_or_remote_mutations": false
+}

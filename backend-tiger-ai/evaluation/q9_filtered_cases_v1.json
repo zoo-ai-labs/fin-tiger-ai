@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "Q9_INDEPENDENT_GLOBAL",
+    "scenario": "filtered_watchlist",
+    "turns": [
+      {
+        "question_id": "Q9",
+        "message": "筛选最近30天已实现盈亏大于0、胜率高于70%、交易次数不少于2次的钱包，按盈亏从高到低，给我最多10个的观察清单。",
+        "expected": {
+          "scenario": "filtered_watchlist",
+          "window_days": 30,
+          "target_window": 30,
+          "sql_oracle": "filtered_watchlist",
+          "limit": 10
+        }
+      }
+    ]
+  }
+]

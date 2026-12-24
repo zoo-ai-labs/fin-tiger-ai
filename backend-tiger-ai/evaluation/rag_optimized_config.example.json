@@ -1,0 +1,12 @@
+{
+  "model_mode": "live",
+  "router_model_id": "REPLACE_WITH_ACTUAL_JEV_MODEL_ID",
+  "reasoner_model_id": "REPLACE_WITH_ACTUAL_REASONER_MODEL_ID",
+  "rag_mode": "optimized",
+  "assurance": "contract_smoke",
+  "policy_version": "performance4-log-z-cosine-v1",
+  "prompt_version": "jev-rag-v10-q6-two-sentences",
+  "rag_optimization_enabled": true,
+  "rag_candidate_limit": 20,
+  "rag_min_cosine_similarity": -1
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "case_id": "Q6_Q9_ORIGINAL_POOL",
+    "scenario": "source_watchlist",
+    "turns": [
+      {
+        "question_id": "Q6",
+        "message": "查询最近30天Solana已实现盈亏前20的钱包，从中选出最多3个交易风格有明显差异的钱包，展示PnL、ROI、胜率和交易次数，并说明它们的主要差异。",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "diverse_wallets",
+          "window_days": 30,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "diverse",
+          "wallet_address": null,
+          "target_window": 30,
+          "limit": 3,
+          "source_turn": null
+        }
+      },
+      {
+        "question_id": "Q9",
+        "message": "在上面Q6得到的这20个钱包范围内，帮我筛选最近30天已实现盈亏大于0、胜率高于70%、交易次数不少于2次的钱包，按已实现盈亏从高到低，生成最多10个钱包的观察清单。",
+        "parameters": {
+          "wallet_address": null,
+          "window_days": null,
+          "limit": null,
+          "min_pnl": null,
+          "min_win_rate": null,
+          "min_trades": null
+        },
+        "expected": {
+          "http_status": 200,
+          "code": "OK",
+          "scenario": "diverse_watchlist",
+          "window_days": 30,
+          "exact": {},
+          "quality": {},
+          "sql_oracle": "source_watchlist",
+          "wallet_address": null,
+          "target_window": 30,
+          "limit": 10,
+          "source_turn": 0
+        }
+      }
+    ]
+  }
+]

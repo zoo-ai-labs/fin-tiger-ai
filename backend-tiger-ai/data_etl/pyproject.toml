@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "data-etl"
+version = "0.1.0"
+description = "Solana smart-money offline mock ingestion"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3", "pydantic-settings>=2.6,<3", "psycopg[binary,pool]>=3.2,<4", "httpx>=0.27,<1", "mcp>=1.12,<2"]
+[project.scripts]
+data-etl = "data_etl.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+data_etl = ["sql/*.sql", "fixtures/*.json", "prompts/*.txt"]

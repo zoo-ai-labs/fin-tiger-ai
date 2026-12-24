@@ -1,0 +1,9 @@
+# Opt-in local development egress for the agent; ETL stays on mock-internal.
+# Production must use the deployment platform's destination allowlist instead.
+services:
+  agent:
+    environment:
+      AGENT_LANGFUSE_ENABLED: "true"
+    networks: [mock-internal, telemetry-egress]
+networks:
+  telemetry-egress: {}

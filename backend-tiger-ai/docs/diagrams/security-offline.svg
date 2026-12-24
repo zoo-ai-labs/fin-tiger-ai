@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">离线数据安全：核验后发布</title>
+<desc id="desc">仅发布通过校验的数据；异常或可疑内容进入隔离复核。；发现污染：撤销受影响批次 → 回切仍有效的安全快照 → 重算并重新发布</desc>
+<rect width="1920" height="1080" fill="white"/>
+<text x="80" y="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#5678a4" text-anchor="start" dominant-baseline="text-before-edge">SECURITY  /  01</text>
+<text x="80" y="118" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="64" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">离线数据安全：核验后发布</text>
+<text x="80" y="216" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#63758a" text-anchor="start" dominant-baseline="text-before-edge">仅发布通过校验的数据；异常或可疑内容进入隔离复核。</text>
+<rect x="80" y="335" width="300" height="220" rx="20" fill="#eef4ff" stroke="#5678a4" stroke-width="2"/>
+<text x="104" y="355" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#5678a4" text-anchor="start" dominant-baseline="text-before-edge">01</text>
+<text x="230" y="403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">Dune 聚合</text>
+<text x="230" y="466" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">30D / 180D 指标</text>
+<text x="230" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">钱包行为特征</text>
+<polyline points="380,445 445,445" fill="none" stroke="#5678a4" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="445,445 432.0,438.0 432.0,452.0" fill="#5678a4"/>
+<rect x="445" y="335" width="300" height="220" rx="20" fill="#eef4ff" stroke="#5678a4" stroke-width="2"/>
+<text x="469" y="355" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#5678a4" text-anchor="start" dominant-baseline="text-before-edge">02</text>
+<text x="595" y="403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">隔离与校验</text>
+<text x="595" y="466" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">来源、格式、分页</text>
+<text x="595" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">可疑文本先隔离</text>
+<polyline points="745,445 810,445" fill="none" stroke="#5678a4" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="810,445 797.0,438.0 797.0,452.0" fill="#5678a4"/>
+<rect x="810" y="335" width="300" height="220" rx="20" fill="#eef4ff" stroke="#5678a4" stroke-width="2"/>
+<text x="834" y="355" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#5678a4" text-anchor="start" dominant-baseline="text-before-edge">03</text>
+<text x="960" y="403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">标签与向量</text>
+<text x="960" y="466" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">核验上游口径</text>
+<text x="960" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">SQL 派生与校验</text>
+<polyline points="1110,445 1175,445" fill="none" stroke="#5678a4" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1175,445 1162.0,438.0 1162.0,452.0" fill="#5678a4"/>
+<rect x="1175" y="335" width="300" height="220" rx="20" fill="#eef4ff" stroke="#5678a4" stroke-width="2"/>
+<text x="1199" y="355" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#5678a4" text-anchor="start" dominant-baseline="text-before-edge">04</text>
+<text x="1325" y="403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">发布门禁</text>
+<text x="1325" y="466" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">质量、时效、版本</text>
+<text x="1325" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">通过后原子发布</text>
+<polyline points="1475,445 1540,445" fill="none" stroke="#5678a4" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1540,445 1527.0,438.0 1527.0,452.0" fill="#5678a4"/>
+<rect x="1540" y="335" width="300" height="220" rx="20" fill="#e9f6ef" stroke="#458663" stroke-width="2"/>
+<text x="1564" y="355" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#458663" text-anchor="start" dominant-baseline="text-before-edge">05</text>
+<text x="1690" y="403" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">本地快照</text>
+<text x="1690" y="466" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">供在线只读检索</text>
+<text x="1690" y="505" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#63758a" text-anchor="middle" dominant-baseline="text-before-edge">保留来源与版本</text>
+<text x="1507" y="401" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#458663" text-anchor="middle" dominant-baseline="text-before-edge">通过</text>
+<polyline points="595,555 595,775 770,775" fill="none" stroke="#bc6b56" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="770,775 757.0,768.0 757.0,782.0" fill="#bc6b56"/>
+<polyline points="1325,555 1325,775 1150,775" fill="none" stroke="#bc6b56" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1150,775 1163.0,782.0 1163.0,768.0" fill="#bc6b56"/>
+<text x="510.0" y="602" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#bc6b56" text-anchor="middle" dominant-baseline="text-before-edge">异常或可疑</text>
+<text x="1240.0" y="602" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#bc6b56" text-anchor="middle" dominant-baseline="text-before-edge">校验未通过</text>
+<rect x="770" y="700" width="380" height="150" rx="20" fill="#fff1ed" stroke="#bc6b56" stroke-width="2"/>
+<text x="960" y="725" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" fill="#793e2e" text-anchor="middle" dominant-baseline="text-before-edge">隔离复核</text>
+<text x="960" y="779" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#793e2e" text-anchor="middle" dominant-baseline="text-before-edge">不发布，不进入检索</text>
+<rect x="80" y="917" width="1760" height="90" rx="14" fill="#f5f7fa" stroke="#e3e8ef" stroke-width="2"/>
+<text x="112" y="945" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">发现污染：撤销受影响批次 → 回切仍有效的安全快照 → 重算并重新发布</text>
+<text x="80" y="1034" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#63758a" text-anchor="start" dominant-baseline="text-before-edge">Web3 聪明钱 AI Agent  ·  目标设计</text>
+</svg>

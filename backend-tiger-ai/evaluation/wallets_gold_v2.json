@@ -1,0 +1,908 @@
+{
+  "dataset_version": "wallets-1000-v2",
+  "synthetic": true,
+  "annotation_basis": "independent latent trading-style families; core=2, broader similar style=1; other families=0",
+  "queries": [
+    {
+      "question_id": "Q4",
+      "target_wallet": "FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z",
+      "window_days": 30,
+      "relevant_wallets": [
+        {
+          "wallet_address": "EvQVRRhQQH8Fk1HtPSg7i9vCBTyjWxzEc1JKohNZDjGq",
+          "grade": 2
+        },
+        {
+          "wallet_address": "CCh3hGX515G5KktLybieVGtYYRbL4CUU3QQ4LcFZXqzo",
+          "grade": 2
+        },
+        {
+          "wallet_address": "ieTRZ2zTxzL3SJqJY8fygU8WNLiciAgk67wBfiWBDLw",
+          "grade": 2
+        },
+        {
+          "wallet_address": "2zXFUXHzgkZcnnUYvE2pmA5jZXZ9EsxpdxreenTPZp7k",
+          "grade": 2
+        },
+        {
+          "wallet_address": "5GzWbkTbuLQG8TbN9tuhy5ukyk9mM7SZYzDzeYi3q2Zv",
+          "grade": 2
+        },
+        {
+          "wallet_address": "35QtiJfQUKiFWVtdthFsjAsV5R6L7jjZHQNnvAXn1mXF",
+          "grade": 2
+        },
+        {
+          "wallet_address": "CTPqBwNMSD81VgoF33paciC8N3nT8X71scdZ3A8wuryn",
+          "grade": 2
+        },
+        {
+          "wallet_address": "YU2N1cNm6NkWf44nd762PmSJSp6s3fwbfZhTxtyxXMG",
+          "grade": 2
+        },
+        {
+          "wallet_address": "6Uj1D8GUBH2AsMup23ibaAfh1dNVNzsfNEK9w4GtoC1R",
+          "grade": 2
+        },
+        {
+          "wallet_address": "6gvQDcEaS1LP8osRzXtrxeBsoKXYCLHFDXTLPXRwQCNa",
+          "grade": 2
+        },
+        {
+          "wallet_address": "7A4Q2TcCdfcyH5WWS3oqFuc2UNsuKEnd9SCe8UmELTD5",
+          "grade": 2
+        },
+        {
+          "wallet_address": "CRUbZLEG5jcmoWndjLmiAP11VYsk1zWVqgno7kTyVYkJ",
+          "grade": 2
+        },
+        {
+          "wallet_address": "7MhRDZzJo5GW7xfqHzcqZhAsVmwQRBYLfihKuoquskSo",
+          "grade": 2
+        },
+        {
+          "wallet_address": "7Wdm5Qjuj4RG4RvRiJm3KgvFkHF4wdLg2rczd3d4hYtB",
+          "grade": 2
+        },
+        {
+          "wallet_address": "8TE4xv8hpTqb6xxYqkUJLyQbpVFEtQwjYjtpZczoNPCr",
+          "grade": 2
+        },
+        {
+          "wallet_address": "3dUTG23KnvDnw3wyAs6vtYBxUc33rVXqN71EqDz1iQVW",
+          "grade": 2
+        },
+        {
+          "wallet_address": "8j2CH5Ac4bDVnnFJ6Xyjwyzd9bo5125awouQpu2esPxp",
+          "grade": 2
+        },
+        {
+          "wallet_address": "2zGWCNacNGGmAJX8N98dxActRVkMfyRmyXGCaG3EjTXi",
+          "grade": 2
+        },
+        {
+          "wallet_address": "78QHMvz7pAB1VG2gtbg1ividBQVsWrg2c6HNHHf21QMZ",
+          "grade": 2
+        },
+        {
+          "wallet_address": "ECyRKRpR7NL7XSXeYTLBJJkVsHvzK54S7Km6kWcUwdYA",
+          "grade": 2
+        },
+        {
+          "wallet_address": "FLn1CqfJmMP3aFAWCopRKXtJnfYrrVV6yMYff6NrarGR",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HisKJWpWpecQ6aWwW1tMiAcpS2xou4qZkkSQMd6XcLNk",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5SLwk9sgAUVVs5xEV1cUJxFh3Bez2YXFx3g9XFspZe1d",
+          "grade": 1
+        },
+        {
+          "wallet_address": "EHizv52zwZq7WRZPP8npRTiguRqJndaeap2uUkqBehGV",
+          "grade": 1
+        },
+        {
+          "wallet_address": "3hS9fSie7ir8ywFjuCbEPs8Kn5dpAioC9SQEdsUcxF2f",
+          "grade": 1
+        },
+        {
+          "wallet_address": "ESYuZof9af6v3Rupb3RcixRBtT3fhKHsth9H7FVdV7QN",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CGX2vEAcstVWtV3LPTPLfkB6vkCovrkMWzTX2cB4Hu8C",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7Gnv33XeE5ZLZ8uQwnP3o994dno8p6S2ttvZJiieSURX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2Nqe9WdC5rATX8Ws3XHCmk7BxVTxTwJ6D6ukaPhGRKMt",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2SSNcukbZfELbxzWWDnhrPcMVtvPbfdYTWMuEFTqbCqZ",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5r6HjDm1Nw1tNMzD6jDzp37LP2sQnEQ4EJQX9FRyGnQz",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7fc2WCuAbtXKgEt7BFScobuRghByFyCn2YzR2AYMvpaj",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Eih9nH61yJDxZAtfiZUk1bxjuG5pABB5hHi9YGEq1bd7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6fiGL8F5GCJ1yDS2oCPzeYNVYFSP1sUp5SpHQGBKq73n",
+          "grade": 1
+        },
+        {
+          "wallet_address": "B5pcPKGDNXmYcYJ23T9kJbJ1qBBHSokbaCfH6LYFTNHa",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5HZ26xLTfckofEAKEtmFqBB5WL8WioarMFRtyySF7peH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "pz4xiPeskMWw1U3WG1tARbxanXLa66BWNdj34TExkrA",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DUQLFJiepvEAvN76WL8MLuP9uVDCcb8YXXRHh98n835y",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2GnTs8wRnH6rAriXCcPyi4A2qQ7Fpu7cGGFowgudenjN",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CNuk5dgZsuHKdpdyJT1ga7gx26tbYNbdAY4EVm7Dkrss",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DixMhPZdX9wGhf2VZKe9AkSFnGHd7jEYzKRmxLxf6whr",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BLzhHv4bxFzfDRvvaMiTm9gLi8ScRnqAvmrXRAAxQZ9h",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DqZywJoxYbneErDokpCXxTU2e16UqYZuAPH5NtVU4jj5",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4RjCfmmVYh3ABwHFs4cm7Q8rRvXda6CEocVmJYTX4uq7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2b9nc6JSeF9BHfrmVs6RcxPGUqYh6MoHjFF5vFe45kZ7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6APnB5Kc1WSyCNytCx9sr53iQAevP5aXr1tcLSogP7mC",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4MF4JonFPkrbaLwuUt6AeNgMvXRwXgw4J3aCDkG66NhL",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9fzi9qtvLsHNb48ZDvFRghuxbVto9qqtJuggUtFcVj4i",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8D2JNzLApShLStaCHbWf6bDWkyd2TUgmdgP4FzXhf7HX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Cioe2GoL4X11W1tzg5B9LoaKdkEhHRz7Ty14XkWCrdmk",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6JFDvpzVdV8MdJ26SAfD67sj5WNcpz71nHuNsA1riWPu",
+          "grade": 1
+        },
+        {
+          "wallet_address": "75bL7Z5nhK3eFZEyCcGgvP9P387aE7eqqPAmAmy34T2t",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7ecdpCRZyE2hd5MjSSVFeMyC69pqya3DxNvfT6Pbdzgg",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4SYwoFk5mzUadZQzcpPDDjJS3vL5GguJVcRJM3GkvakZ",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4Podt74hf9sCRpwPnezxFXVFu6hYGGZcBQT9VgaciAVC",
+          "grade": 1
+        },
+        {
+          "wallet_address": "61W6rJm8RT6CNVQTHNZhgx3RGePybVEeNh96rYqS8rsf",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CiN4322qbBzttRHF8mar3GgRAadbYTx3qggTtqkc3Bmo",
+          "grade": 1
+        },
+        {
+          "wallet_address": "3T6VgztkWwWnVTBTP778hKAKneSUCm93TLW64uiNt8W9",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2o4KLLYEzLWazo2Y4pfa77CV7abC7b7Jg7CmhjoWPmzt",
+          "grade": 1
+        },
+        {
+          "wallet_address": "69yijzbx3cZRYNMmcz4oeov4ShBtV7YbC1k5mt2gTc2w",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6xksiJoyvauretnraqomRkCW3ftuu9Dv5XjSmf3E1wBk",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DvTRxVtkrBsv69hbaneDUQpc3rJWh88rZhCPCwgLYXL9",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CWTiXSe7GYvCcS7YNudzQPi44Z4tqaQFJkYF91yVY8iC",
+          "grade": 1
+        },
+        {
+          "wallet_address": "AN4uwGbb9r9inNeFGi8w6zQDhh7GbtqFrP32bkoV243F",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BzgyAZXyiynrMW4EL6kUPEy6UgtUQdzBKw7cPrHCk2ye",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2t9HUX5imVqFDUHnr1fZjeoziEWqi6UXxZSjRvpZJv4a",
+          "grade": 1
+        },
+        {
+          "wallet_address": "F9tt4uk5TYK67p6arBwcvZ9tCNVbmfFUjurMJQ7uGGUS",
+          "grade": 1
+        },
+        {
+          "wallet_address": "JGjVUNUtjui9rnmSW7GGM6hWqN7EKoEvpEF5fY2Fijy",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9ZuBSxA7THA2vUrj58y4HxnGG4kkX1tZnS8SVwoSGXXw",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DmvRD7fwAtRV2KTmtWLqHjE1Qptyro7DJ4hogxHF3v5j",
+          "grade": 1
+        },
+        {
+          "wallet_address": "E2Efg68RUQYLcXAYnnZHin45Fmk1B9LhZfLCV7i2v4Jv",
+          "grade": 1
+        },
+        {
+          "wallet_address": "UBMoXKrk9wJarrWC6G7EA5hZNTVroJCyQQ8gnvDLd8X",
+          "grade": 1
+        },
+        {
+          "wallet_address": "AFG99E4AXVmVrVLD5JtoUMXFvha5os3qQK6mF2pcNgwS",
+          "grade": 1
+        },
+        {
+          "wallet_address": "P2RxnubUX3Tj6WDYsc1J8NzRrRYuAh5EeDjf4n5DLJu",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5kheKiKzKPnyJbEBM52SbD4NLufehNZZuJvitj3vx4AW",
+          "grade": 1
+        },
+        {
+          "wallet_address": "J3DmK81DcNNKwMFQWADwAqrr2VyeUxi6fzBfzXvNhJ5r",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2exkeHKLHDfKrtpfe9EDqTqBt6pJXr6vKQuWeH6s3rUR",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Aau5qEuCT5z9MD9c3ccRMBsCPbbXkMSvmiZVeENnCQC5",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5W5kbPLQMNHoYGWPNS5oaRQT1QjKbaE8jFyc4nH8YFpE",
+          "grade": 1
+        },
+        {
+          "wallet_address": "3T2pzZuRNZTVj6WjvjKhS21hCRz9TRbHJj7wAM7B21LL",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HSZMPthyNdzBEXuQSCrteAABBrHHADpaSQpULvHXuvt7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4nwh2PeDS7fQFN1ueRMGUJczGyJ86eWhyU5EqBqTQYeG",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6zzotkHR1ue2sgPNtQaJXENRxXYYitKvgYRYrEfHRjgB",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5JqpED84TtKEpCmPenNpaR7nn26cSsKGegL8X1uPQP92",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FTrssESCzjm5eZanEnvKW8K36n4jnTNLvjHBVQiCVPu9",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FYQMKkAu9husew7TFKRpAtdRzSAMKWZ4fbCTwtpMGGPd",
+          "grade": 1
+        },
+        {
+          "wallet_address": "EyhYmQgmjkxCv14nWXuwufd9HG5fs8NBZ8w74zuU5mYU",
+          "grade": 1
+        },
+        {
+          "wallet_address": "84MX1EkURAp2kNmtrZYGfsuCeduZ1WzoojGamZU2bA2V",
+          "grade": 1
+        },
+        {
+          "wallet_address": "G8tLWTwJeinkQ7wGGon4mFSyo9sGirkLPtXMkAJhtshv",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9jGWsNR6AQTStnkF8K9ZDQ4WkbYM1fSihbMpShZbxnQP",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7Z15PF981TXMqDo9YPsPeEhdFkB22D652CuGzfxcVQF1",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DNbjd7mBF3FEYzAsgbei3kNQL5CTS8Uoi2pQTXPHj9uc",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Gp9TWMVCctqFUTwncHsVqNxT2SEDJRKCq5wfMEaVidNi",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HTbMq2qrJ4ssKjJXnJcMtftU7hfGv8TvmNVJd81kDtLw",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HcE5PREffa3LemLMZhCnexYYAh4Q8ThGJqrYPAjJgqyM",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BQh59Td4GCTs4dXCoXS3NNSajdJqxUjVAQbQLDcoyKwe",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9WprYHBdXpM2syY2phVnQwdnTCDfqUgTfZ7ZCfMiYjnz",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9TdRM6nwHpwYNGVPXKCHgbYo7yqFnsKM4UEuBp3v9Xib",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CAozejvvaCUQNHug8vh42jSbibbACauXM3RdG7HMRy6W",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7LvzfPmXG5Dvu3vxpQrrdw8rSKWbitCyqRcgVtMQ1ivh",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DTU7Nd9FugqjuJkhzCHtzNk3DcQ8BAF8Qm66DfGNquYy",
+          "grade": 1
+        },
+        {
+          "wallet_address": "E5daxNhJkrsyr6PQVZN8QWuLJQTpDPkcwdbfhqgyJ2r7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2ME4iroi6UZ8YexdCn76eGYdkRGEAqTyEiPgFdPSjtcm",
+          "grade": 1
+        },
+        {
+          "wallet_address": "14J3AawAyWft6Hjt98HgdEdEpKS85tFKCAZCwuUctgzK",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2fHHMkWDKCcrcAjtRKVMrDbRt3U5A5QK5X288MmY7eJz",
+          "grade": 1
+        },
+        {
+          "wallet_address": "AywP5u5SDwwPHHDndRFsozRCJrx3GoTJHwMyhjFvsKQQ",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Gs4vh6BYPm6HkFmjHuFB8AtMuh68QbwJHbLaPYSCGueX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DhjekkphbuJnmep4NF4UGL5kwv1N4L3jNKkpPGdvuhzm",
+          "grade": 1
+        },
+        {
+          "wallet_address": "ASBYR7zetrF6x6zziHrtg3HuDoVH7222vjFYWR8oNM1K",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7oot8JeoXpmsFqEtgK2cv9rNPUj9N5d6AUfVwyYuewmn",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "question_id": "Q6",
+      "target_wallet": "E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS",
+      "window_days": 180,
+      "relevant_wallets": [
+        {
+          "wallet_address": "4fjufe7gmdUtuKbzafuvj24DeTV1Cj7NKFBiKy9nefc1",
+          "grade": 2
+        },
+        {
+          "wallet_address": "7V1VYfULfw7sapjLrLqRQ5pExqKmWCHHLKYMNzTbkFrA",
+          "grade": 2
+        },
+        {
+          "wallet_address": "5L1YQYMX19XDJqUsXHZNTqB6C8UURzbD7e3dJCN1HwoN",
+          "grade": 2
+        },
+        {
+          "wallet_address": "3jHVXWKPvAvcmLfqQc34q7qVCdeFy4v48RNeG8EneKFF",
+          "grade": 2
+        },
+        {
+          "wallet_address": "GjbsuTVBvig2WhKowFkmDFWvtXgNWnFdhSFyDf2dBbFu",
+          "grade": 2
+        },
+        {
+          "wallet_address": "HoRt3H52whhzAzxjkDjG2WNqndPksSfcYaG9vAMHMqoE",
+          "grade": 2
+        },
+        {
+          "wallet_address": "9vEtBhcHfcUpDuAWFieov1GqypacNjk6V5unemveXpzK",
+          "grade": 2
+        },
+        {
+          "wallet_address": "Ck9zXABxZTgwjL1fer6tqB71rsrhqS2yZdByHiJYQGy",
+          "grade": 2
+        },
+        {
+          "wallet_address": "Cei2La95twsNB8hWeyNuqym49JMXqbNG4ZAYQshEywpd",
+          "grade": 2
+        },
+        {
+          "wallet_address": "HYZqBPVQneiiUQNESBzrrjTAHBzpsE8NvU4RvCeJGdb3",
+          "grade": 2
+        },
+        {
+          "wallet_address": "E793P4JD4pBVo4J8AME5L5MDj3xC5YC4wAb9LKQMfte2",
+          "grade": 2
+        },
+        {
+          "wallet_address": "F5gtm4fZRcvenVCk2wo9x1kSqeUNfp2XJjsiLiBJKZVk",
+          "grade": 2
+        },
+        {
+          "wallet_address": "DcRRVrPCRLnd9beSMvpRHrNQQZJyVLkbbKxvzu7G1vtX",
+          "grade": 2
+        },
+        {
+          "wallet_address": "FfriXBoP6M7FC6NRVmcmUt3QTzef3Twcnwk7PjX3mRxC",
+          "grade": 2
+        },
+        {
+          "wallet_address": "6DJ4v7HKAWhHcF1pJaPrBxFH74zde3raKePk6JwSvdMN",
+          "grade": 2
+        },
+        {
+          "wallet_address": "DhbwrBqMfCtWzXt5iF1D8iasFhygK5YBWu19aE7hF9Hv",
+          "grade": 2
+        },
+        {
+          "wallet_address": "8MKHFyzZtC4D4tRfcgYcHPTd1bTTqsakkPXhiKmWYv29",
+          "grade": 2
+        },
+        {
+          "wallet_address": "7TsZvd5pc3LioDXprjeCewzCTbJxUq2WaRMEayWXGrdG",
+          "grade": 2
+        },
+        {
+          "wallet_address": "8tTV1Jf9AhKTgspKXyrjPhsJ4hHJ2kS1rADsy3bhuaw9",
+          "grade": 2
+        },
+        {
+          "wallet_address": "49uerFxwd97twXjYHBFxs5B5jcMFhXFDqAN3yM1jarWa",
+          "grade": 2
+        },
+        {
+          "wallet_address": "6S2qAc3ttgYZ4TteaicKEvb4kxCpd6MnnaactcyAgwFD",
+          "grade": 1
+        },
+        {
+          "wallet_address": "32veRDagiPov6F5McQrFAXguxhcUZBteUt5gWW9VBCU5",
+          "grade": 1
+        },
+        {
+          "wallet_address": "D36CGgmJmwEkBYJM16fDVJXgeW7pdMpSqmqBXA9RSUhN",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9g5wAbDftKqcEkzTDYt47tmR5fExawKdYqnotvM6ASgX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FZJhPSrb9zKkEbnzhwTSMPkYKQej2GzT8TiZdykACKe4",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4w1k4qqbsEAicU2MUk7tvLpypxR1H97ZB9pam6PGopMh",
+          "grade": 1
+        },
+        {
+          "wallet_address": "D1mn4HxYMF7jsUnSYtaQpLqJVzNF91PDUmVwG32Vbww6",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FUQejCVDiknti1FdZboRCdDW2bLaFQAUPvukSrpcLRbW",
+          "grade": 1
+        },
+        {
+          "wallet_address": "E3bsKDgHuQEjE8yzU2HrDAcrm2D15kX6WGiiEE9k3JoD",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DnxUwXV6xREwxKuQDxh8SrK3uShH1VXN7rKVA4nWoi9t",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7ueQD3WcWxxafKyUURV6KThMCHq1wMAKKdHcJjqrW53L",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8a7JtGQbefDcxnKYkXo7bqgWfxLYBb4ApeLGgGM1tmQn",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HvZcK93VimVGNeHPQbm5Rpai7hQsSwppjejagiBijaf3",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5PLKbgjnPTJTE2p8GWYPj7aQwc8f5zEfphTt6ih96XeV",
+          "grade": 1
+        },
+        {
+          "wallet_address": "68hBDPNy4Ci27n2q7cTfFVBGHws68UM6uTDxWJeAuJDg",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2HeTA29m7JY6gNhMH99KWgHUCbrxuGFQ26VAu75Foprk",
+          "grade": 1
+        },
+        {
+          "wallet_address": "G2FRMUmnR6mHUbV63SJ6quGEZdsvynmu3wLtjAUNMow",
+          "grade": 1
+        },
+        {
+          "wallet_address": "459Q8FW5hiEzQ7coaEPmNbXwehRMkxqdx7z52t5c9VAR",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6hNqVfh3cV7nYd3LN9Z3mpazimHdNFHDKqySGGXdDMzn",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4SMr2GPVAKZDVTGyRQRq2L6a8JFEzgq79p8DXYYuTJpe",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8rzEwDqws7dCJfKYiR7aLiumKbiKje8a9Tztr9FaJ6a3",
+          "grade": 1
+        },
+        {
+          "wallet_address": "D5KrSBc38T4jM59djX6SYtVLnMzCuybh3Ljv6stkVAGc",
+          "grade": 1
+        },
+        {
+          "wallet_address": "VBbVtxBwshFha7vej2KRuERicT7dGCpMkcihBB1iFNt",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BK22pMDsnakZ8sEDmZPoXzD4FNKkVGf4ZH9r1JSTrMG6",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Gritos5A1vxFnrSK2nkipA6N9FN66ryEbeic2HUFgS5T",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Ci2JDV4qK5XfxVxsEjpTPHZrnknm3bxssQXnHUJF3ARd",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8G8yhkapE7rMfxvzvV7LPWfVsqmHUGXr2Yvbv81YaoPy",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9JeKH5diMU4bdcjdM7fjtnPZM4cFsEEFUEPt8kFUN672",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DNULPU7cCW7XYh3UVzLCncASamwMkx82wTeeoRwb5G1d",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FwzNDM2X4tjbqSfGZJJRygsK2NX4tcjLFNeQAe7YNmYu",
+          "grade": 1
+        },
+        {
+          "wallet_address": "5zsun5dMQR4i6D6CwcDHhttKyHWEmfHQBN9eDhBo3ZjX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BRG6mCnEZGsufgx1ZttWZh6q7ixNyYpMVTrK2jg9LoL8",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6HaByzBAXLag2XeyUvhyFngwk6sdRfn313D3ipUaRPq1",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Duj8FHUjkmwVbdrCNZCvDRNboR6QM95vhA8gKJA1Wn1L",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7cvcAiAiDgsagXcyR4uFGmqQpsU73NvqdoE5autNToMH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HU5s2qTGQLkVHHHrKJF4DFJmPYhEdrpiyFV8dLAdF5jH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "JCE4aVJSaSj2zEss9ccDLVxnNt2LBYVmbKPJ5oRBeQy6",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Cs4STFd2aN2LiTsfM8qteeCM6w6cLfgPmhgahLmPSXVE",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FtnKXP2rr9kTqUhuGT76mh8g5ZfYEAncLNhf7vrSh3gX",
+          "grade": 1
+        },
+        {
+          "wallet_address": "AcyrneCHrxNd7up2e6KQKHvqK7k2ppEAkJbbZTFDuKid",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2bXdmsW8aUW6gqJzwCFkSapEBNjMkv6c1HJ4bces3rQy",
+          "grade": 1
+        },
+        {
+          "wallet_address": "LxAoBsxvHx4KGzDRj9cJmk5qYY7SVuEbYJ8pdLNqDKc",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8HNuJ5uxmE2L3qQgcEnrAH3EdRRcuVgujVy77hkijsBx",
+          "grade": 1
+        },
+        {
+          "wallet_address": "E7XjU5yKtvnYmN7tBcyQZUnFzALY2fAyLRdz681QNcBz",
+          "grade": 1
+        },
+        {
+          "wallet_address": "63aLZNYBistXh1HbPwRiRREmuqvNLLfyMJd1CSzSAXYU",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7un7fhpUmpBzjQkhuYxjDAb7uiynW85pWha4DUr328wH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FsXurbTgFNthc1Bd8ieYV8P9dTRen6BJdbJqxGgED82q",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Exi7y5Dk4TvmShiFFJxhqEFfZy8DTp1KEkCNLwk3eNPi",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9osb531zsXfUv4xvNp66fuZmhRZaqqe922GAaTLtSTzM",
+          "grade": 1
+        },
+        {
+          "wallet_address": "F8MMebTnFYtUMe7isQgEs5v2PNzJu69Ax421M679Fc1A",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8kN7tC63YeAhygXL784BGiFcKjcXFS3qqFriyi4tkw98",
+          "grade": 1
+        },
+        {
+          "wallet_address": "6wXipXWeHSmgwRzQMyLpcuugdv4R299drcXAFBYf6uqb",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FYQst2eTgkndPhDdQSM6nrVKUDDFNkKJYqLiP1oAvsDc",
+          "grade": 1
+        },
+        {
+          "wallet_address": "AosVFHX9Ek1c6dXXgNrDMixyZ2P1naWf9SHvuRKW9nRU",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9HA5gKpmkhztw91CvKDwntivR1Nfey5GYU2Ku33kH2Kq",
+          "grade": 1
+        },
+        {
+          "wallet_address": "25R7WMTioCrUmLUKevMtAbBFx97gpeY9jSsoCGaLKBKd",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BrKBfA6JdVfPj2nndf7MgiSTAminTr4pP965uP13sJUs",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4tNLemnt5SspVg3x8fYJpasoXhm5eG6K4NqUftW7BBVh",
+          "grade": 1
+        },
+        {
+          "wallet_address": "7ysZ5YAk6pJxRDXQZoZvBcohLjP58capfoHN8rFkLY53",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BooqA9Dz2mH6qXz384JZw9nePxy5XWctud1mgk4rTxLN",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4FzMGwRcyQqfmxL9vfQkrZSV2xpoTDPafTfjJe3a8QJH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "FwMMb99PtaCM9pFbifxu9of1jLeTjbtRpnhxirPu4k5h",
+          "grade": 1
+        },
+        {
+          "wallet_address": "J9ps35CveUG8sQy9W7n9BkGL2DMmdNPFQQsYtqzDFAtv",
+          "grade": 1
+        },
+        {
+          "wallet_address": "23xQNG57TrUz4aFvqaonVLUsgyzxReBtY1QDGYzjtbEf",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2z7EPoMgDAWmmFn2LzypN96EXPCJEYFhmpc6iEjVvnQJ",
+          "grade": 1
+        },
+        {
+          "wallet_address": "3UhhEegWZtXW9G27p2GNEdqGTKwunxAws9i1J4DGxgTa",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DUcV9LXYX447Ub1yZ43qYt92Y6Uv3eG66R2NWPmip3JB",
+          "grade": 1
+        },
+        {
+          "wallet_address": "DKQyU8Hw8qS8Rtas78ZzuLu1eir7Yd3dpxLCgNMCCZ35",
+          "grade": 1
+        },
+        {
+          "wallet_address": "9qCNfN7xB3Ew8nvrabsK3ZzM3BjBQebgPD4UP1KTMSUE",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CZpK4xy6xauyc6a9kHej74iuHszpzdSkt71UBWNTC5GH",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BoiipeHiYdKTpVryn5fVK7aWuPtrwK6Fw9VDN6z1MdH4",
+          "grade": 1
+        },
+        {
+          "wallet_address": "3HysYmLTw9tvtX1KabzZMyb8wYRzg1gbbhCwiVFc1eij",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Hmfvk6MbxWPMYPmVsoo8mrXV61zvuW3hr8mrFSgCpxtt",
+          "grade": 1
+        },
+        {
+          "wallet_address": "4tWF2MM1NkZgng6s2Md95YumECw59LkPkR7vEMuSs2Nn",
+          "grade": 1
+        },
+        {
+          "wallet_address": "72J4Nu5qjmNLLwYduh1aB4gFJMsUXxCeKjZYpvAm6Wov",
+          "grade": 1
+        },
+        {
+          "wallet_address": "pnecXUmQuv6iiLjLsfNQSziFbG2KTX2iH4r67HCafHN",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BUdtztPez6oyThUW5V5H95va1BAc6NyJe4fdSMRHhDkA",
+          "grade": 1
+        },
+        {
+          "wallet_address": "Hf1G9E3eXF3tGv7h85iKiVYeMisV99fhMDgTVWNpENvV",
+          "grade": 1
+        },
+        {
+          "wallet_address": "EDSdbNpc7pJchHQyXYWXyeBZEd7Sh4uRLv7zGcXAzteU",
+          "grade": 1
+        },
+        {
+          "wallet_address": "ECbBUtEpVaQRDiT1gZrW9EePYd2cpTXYwB9SD5tbf55V",
+          "grade": 1
+        },
+        {
+          "wallet_address": "EbMezksjAjGh9kHrBKKAMwgvNBPahfwEJ5dRYhaLX4B7",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8C7sdV9kEgT5bbYxS4775boEYNXzSCVgfPBUM285WX5Q",
+          "grade": 1
+        },
+        {
+          "wallet_address": "M7X9Ea9UHFnkxWNgbbtsrU1JPh8HLWwkUDhuLrpKeMs",
+          "grade": 1
+        },
+        {
+          "wallet_address": "BZLpAjXatowuwBsYaK8sg6JjtMDGwRWbwdNhSM5sdzKp",
+          "grade": 1
+        },
+        {
+          "wallet_address": "8M8aqhpuJLvmgGEXtmpNuThihMtuz7fKEqeJcaaRKp9Z",
+          "grade": 1
+        },
+        {
+          "wallet_address": "HBuzavHxpwQbhhCV396mq4k5XSFwiaXfxwBLbBRepraZ",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2m36osB5TaDXVaP5XZvj1nHrV12W28pUpuoFhw9tmzkK",
+          "grade": 1
+        },
+        {
+          "wallet_address": "2BPt7JL5uYJaPNvF1eUiCDWHRDKhtN5xTGEV58Mg2Svx",
+          "grade": 1
+        },
+        {
+          "wallet_address": "CRs9qzmjT4rNYA1TV5gRWMMJ3GoBGxWgw7HEG2hi2aR9",
+          "grade": 1
+        },
+        {
+          "wallet_address": "33GqqUpMk2u9DHZBXVDqbAA1dYmf1Vbx1vM5dMvaeoJs",
+          "grade": 1
+        }
+      ]
+    }
+  ],
+  "q5": {
+    "source_question": "Q4",
+    "window_days": 30,
+    "membership": "exactly this mode's actual Q4 response",
+    "order": "realized_pnl_sol DESC, wallet_address ASC",
+    "fixed_candidate_list": false
+  }
+}
