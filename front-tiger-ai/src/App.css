@@ -1,0 +1,21 @@
+.hero {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: margin 0.3s var(--ease);
+}
+
+.hero--pushed {
+  margin-top: 0;
+}
+
+.hero__title {
+  text-align: center;
+  color: var(--text);
+  font-size: 36px;
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
