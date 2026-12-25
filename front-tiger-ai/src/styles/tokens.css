@@ -1,0 +1,33 @@
+/* Design tokens — tweak here and the whole app follows. */
+:root {
+  /* surfaces */
+  --bg-deep: #0a1418;
+  --bg-glow: #123038;
+  --surface: #0f2226;
+  --pill: #142829;
+  --pill-hover: #1b3336;
+
+  /* accent */
+  --accent: #4fe3a4;
+  --accent-strong: #63ebaf;
+  --accent-dim: #1e3b36;
+  --accent-ink: #06231a; /* text colour on top of accent fill */
+
+  /* text */
+  --text: #ffffff;
+  --text-soft: #d8e6e2;
+  --muted: #7e938f;
+  --muted-strong: #aebfbb;
+
+  /* lines */
+  --hairline: rgba(255, 255, 255, 0.07);
+  --accent-line: rgba(79, 227, 164, 0.16);
+
+  /* shape */
+  --r-composer: 22px;
+  --r-bubble: 16px;
+  --r-send: 13px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -1,0 +1,25 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: padding 0.25s var(--ease);
+}
+
+.brand--compact {
+  padding-bottom: 10px;
+}
+
+.brand__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #4fe3a4, #1d7a5f, #4fe3a4);
+}
+
+.brand__name {
+  letter-spacing: 0.01em;
+}

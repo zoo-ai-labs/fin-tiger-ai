@@ -1,0 +1,69 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+input {
+  font: inherit;
+}
+
+/* The app is a full-screen mobile surface. On desktop it stays centred
+   at phone width so the layout never stretches. */
+.app {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--bg-deep);
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(
+      120% 55% at 50% -10%,
+      var(--bg-glow) 0%,
+      rgba(18, 48, 56, 0) 62%
+    ),
+    var(--bg-deep);
+  padding: calc(14px + env(safe-area-inset-top)) 16px
+    calc(20px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 480px) {
+  .app-shell {
+    height: min(860px, 100%);
+    margin: auto;
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+}

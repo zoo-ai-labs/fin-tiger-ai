@@ -32,9 +32,6 @@
 **/tmp/
 **/docs/individual assignment/
 
-# Frontend is contributed separately by its original author.
-# Remove this rule in the frontend author's PR before adding its source.
-/front-tiger-ai/
 
 # Local credential stores and private keys
 **/.aws/
