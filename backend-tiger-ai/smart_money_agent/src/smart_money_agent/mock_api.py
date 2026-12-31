@@ -23,6 +23,8 @@ from pydantic import Field
 import uvicorn
 
 from smart_money_agent.api import BodyLimitMiddleware
+from smart_money_agent.i18n import localized
+from smart_money_agent.locales import active_locale, configured_locale
 from smart_money_agent.errors import AgentError
 from smart_money_agent.models import ChatRequest, strict_json
 from smart_money_agent.responses import ChatResponse, envelope, error_response
@@ -69,8 +71,9 @@ def select_case(payload: MockChatRequest):
     }.get(scenario)
 
 
-def create_mock_app(api_key: str | None = None):
+def create_mock_app(api_key: str | None = None, *, locale=None):
     """Load only package fixtures; deliberately never construct Settings or Database."""
+    default_locale = configured_locale(locale)
     key = os.environ.get("MOCK_API_KEY", "") if api_key is None else api_key
     fixtures = json.loads(
         files("smart_money_agent").joinpath("fixtures/http_mock_responses.json").read_text()
@@ -80,15 +83,16 @@ def create_mock_app(api_key: str | None = None):
     app = FastAPI(
         title="Smart Money HTTP Mock", version="1.0", description="固定合成数据，无数据库、Dune或模型调用。"
     )
-    app.add_middleware(BodyLimitMiddleware, error_meta={"is_mock": True, "data_source": "mock_http_fixture"})
+    app.add_middleware(BodyLimitMiddleware, default_locale=default_locale, error_meta={"is_mock": True, "data_source": "mock_http_fixture"})
     guard = InputGuard()
 
     def reply(body, status=200):
         # Every response, including errors, explicitly identifies the mock data source.
         body["meta"]["is_mock"] = True
         body["meta"]["data_source"] = "mock_http_fixture"
-        checked = ChatResponse.model_validate(body).model_dump(mode="json")
-        return JSONResponse(checked, status_code=status)
+        language = active_locale.get() or default_locale
+        checked = ChatResponse.model_validate(localized(body, language)).model_dump(mode="json")
+        return JSONResponse(checked, status_code=status, headers={"Content-Language": language})
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(http: Request, exc: RequestValidationError):

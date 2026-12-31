@@ -18,12 +18,15 @@ from smart_money_agent.errors import AgentError, Forbidden
 from smart_money_agent.evaluation import Case, Expected, Turn, run_cases
 from smart_money_agent.llm.providers import LiveModel, MockModel
 from smart_money_agent.models import ChatRequest, ToolProposal, validate_address
-from smart_money_agent.questions import q9, q9_from_q6
+from smart_money_agent.questions import q12, q9_from_q6
 from smart_money_agent.routing import Router, scenario_for
 from smart_money_agent.security.tool_gate import Scope, ToolGate
 from test_question_routing import FakeRepository
 from test_rag_cases import stage_batch  # noqa: F401
 from test_jev_integration import JevEndpoint, jev_settings
+
+
+WATCHLIST_ZH = q12(locale="zh")
 
 
 def address(index):
@@ -85,7 +88,7 @@ async def global_batch(database, stage_batch, request):
             await conn.execute("UPDATE smart_money.active_snapshot SET batch_id=%s", (previous,))
 
 
-@pytest.mark.parametrize("text", [q9(), q9().replace("最近30天", "最近 30 天").replace("高于70%", "高于 70%"), "筛选胜率高于70%的钱包，生成观察清单"])
+@pytest.mark.parametrize("text", [WATCHLIST_ZH, WATCHLIST_ZH.replace("最近30天", "最近 30 天").replace("高于70%", "高于 70%"), "筛选胜率高于70%的钱包，生成观察清单"])
 async def test_current_q9_scope_is_independent_and_does_not_inherit_context(text):
     repo, sessions = FakeRepository(), SimpleNamespace(diversity_source=AsyncMock(side_effect=AssertionError("Q6 read")))
     router = Router(SimpleNamespace(json_retries=2), MockModel(), repo, sessions)
@@ -102,13 +105,13 @@ async def test_current_q9_scope_is_independent_and_does_not_inherit_context(text
 
 
 @pytest.mark.parametrize("message,parameters", [
-    (q9().replace("30天", "180天"), {}), (q9(), {"window_days": 180}),
-    (q9().replace("10个", "11个"), {}), (q9(), {"limit": 11}),
-    (q9().replace("高于70%", "不低于70%"), {}),
-    (q9().replace("高于70%", "低于70%"), {}), (q9().replace("高于70%", "高于80%"), {}),
-    (q9().replace("不少于2次", "大于2次"), {}), (q9().replace("不少于2次", "不少于3次"), {}),
-    (q9().replace("盈亏大于0", "盈亏大于100"), {}), (q9().replace("盈亏大于0", "盈亏>=0"), {}),
-    (q9(), {"min_win_rate": "0.8"}), (q9(), {"wallet_address": address(1)}),
+    (WATCHLIST_ZH.replace("30天", "180天"), {}), (WATCHLIST_ZH, {"window_days": 180}),
+    (WATCHLIST_ZH.replace("10个", "11个"), {}), (WATCHLIST_ZH, {"limit": 11}),
+    (WATCHLIST_ZH.replace("高于70%", "不低于70%"), {}),
+    (WATCHLIST_ZH.replace("高于70%", "低于70%"), {}), (WATCHLIST_ZH.replace("高于70%", "高于80%"), {}),
+    (WATCHLIST_ZH.replace("不少于2次", "大于2次"), {}), (WATCHLIST_ZH.replace("不少于2次", "不少于3次"), {}),
+    (WATCHLIST_ZH.replace("盈亏大于0", "盈亏大于100"), {}), (WATCHLIST_ZH.replace("盈亏大于0", "盈亏>=0"), {}),
+    (WATCHLIST_ZH, {"min_win_rate": "0.8"}), (WATCHLIST_ZH, {"wallet_address": address(1)}),
 ])
 async def test_q9_conflicting_fixed_policy_is_rejected_before_query(message, parameters):
     repo = FakeRepository()
@@ -132,10 +135,10 @@ async def test_q9_searches_beyond_top20_and_needs_no_vectors_or_q6(settings, glo
         service.repository.diversity_pool = AsyncMock(side_effect=AssertionError("Q6 pool must not be read"))
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers={"x-api-key": "test-a"}) as client:
             sid, rid = uuid4(), uuid4()
-            result = (await chat(client, q9(), sid, rid)).json()
+            result = (await chat(client, WATCHLIST_ZH, sid, rid)).json()
             assert result["code"] == "OK", result
-            assert (await chat(client, q9(), sid, rid)).json() == result
-            smaller = (await chat(client, q9().replace("10个", "3个"))).json()
+            assert (await chat(client, WATCHLIST_ZH, sid, rid)).json() == result
+            smaller = (await chat(client, WATCHLIST_ZH.replace("10个", "3个"))).json()
     async with await psycopg.AsyncConnection.connect(database["admin"], row_factory=dict_row) as conn:
         truth = await (await conn.execute(
             "SELECT wallet_address::text AS address FROM smart_money.wallet_metrics WHERE batch_id=%s "
@@ -160,10 +163,10 @@ async def test_q9_searches_beyond_top20_and_needs_no_vectors_or_q6(settings, glo
 
 @pytest.mark.parametrize("global_batch", ["empty"], indirect=True)
 async def test_no_matches_and_independent_evaluation(client, chat, global_batch, database):
-    result = (await chat(client, q9())).json()
+    result = (await chat(client, WATCHLIST_ZH)).json()
     assert result["code"] == "NO_DATA" and result["data"]["items"] == []
     assert "Q6" not in result["message"]
-    case = Case(case_id="CURRENT_Q9_EMPTY", scenario="filtered_watchlist", turns=[Turn(message=q9(), expected=Expected(
+    case = Case(case_id="CURRENT_Q9_EMPTY", scenario="filtered_watchlist", turns=[Turn(message=WATCHLIST_ZH, expected=Expected(
         code="NO_DATA", scenario="filtered_watchlist", window_days=30, target_window=30,
         sql_oracle="filtered_watchlist", limit=10,
     ))])

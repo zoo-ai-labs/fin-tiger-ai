@@ -17,11 +17,111 @@ UNKNOWN = (
     "解读钱包交易指标、筛选观察者清单，你可以换一个相关问题向我提问。"
 )
 
+# These patterns are used only for the server's independent scope checks. The
+# classifier receives the verbatim request and wallet tokens are never rewritten.
+WALLET_COUNT = re.compile(
+    r"(?<![A-Za-z0-9])(\d+)(?:\s*个|(?:\s+(?:most|similar|closest|nearest|diverse|distinct|representative|"
+    r"solana|profitable|unique)){0,3}\s+wallets?\b)", re.I
+)
+EACH_METRIC = re.compile(
+    r"分别|每个指标|各项指标|\b(?:each|per|every|individual) (?:of (?:the )?(?:four |4 )?)?metrics?\b", re.I
+)
+DEDUPLICATE = re.compile(r"合并.*去重|去重.*合并|\b(?:de-?duplicat\w*|remove duplicates|dedup)\b", re.I)
+
 
 def normalize(text):
     for a, b in [("一百八十", "180"), ("三十", "30"), ("三点", "3点"), ("五个", "5个"), ("十个", "10个")]:
         text = text.replace(a, b)
-    return text
+    text = re.sub(r"\b(?:one|a|last|past) month\b", "30 days", text, flags=re.I)
+    return re.sub(r"\b(?:six|6) months\b", "180 days", text, flags=re.I)
+
+
+def _windows(text):
+    return {int(w) for w in re.findall(
+        r"(?<![A-Za-z0-9])(\d+)\s*(?:天|(?:-?days?|d)(?![A-Za-z0-9]))", text, re.I
+    )}
+
+
+def _per_metric_counts(text):
+    patterns = (
+        r"(?:最接近|最近)(?:的)?\s*(\d+)\s*个",
+        r"\b(\d+)\s+(?:closest|nearest|most similar|wallets? (?:closest|nearest)|per metric)\b",
+        r"\b(?:closest|nearest|most similar)\s+(\d+)\b",
+    )
+    return {int(n) for pattern in patterns for n in re.findall(pattern, text, re.I)}
+
+
+def _check_watchlist_thresholds(text):
+    """Check literal filters too, even if Jev returned only the scenario."""
+    operator = (
+        r"高于|大于|超过|不低于|至少|低于|小于|不高于|至多|不少于|少于|等于|不超过|"
+        r"above|over|greater than|higher than|more than|at least|no less than|"
+        r"below|under|less than|lower than|at most|no more than|equal to|"
+        r"<=|≤|>=|≥|>|<|="
+    )
+    greater = {"高于", "大于", "超过", ">", "above", "over", "greater than", "higher than", "more than"}
+    at_least = {"不少于", "至少", ">=", "≥", "at least", "no less than"}
+    # "at least 2 trades" and "trade count >= 2" express the same predicate.
+    normalized = re.sub(
+        rf"({operator})\s*(\d+)\s+trades?\b", r"trades \1 \2", " ".join(text.lower().split())
+    )
+    for key, suffix, accepted, expected, error in (
+        (r"胜率|\bwin[ -]?rate\b", r"(?:%|percent\b)", greater, 70, "观察清单要求胜率严格高于70%。"),
+        (r"交易(?:次数)?|\b(?:trade count|trades)\b", "", at_least, 2, "观察清单要求交易次数不少于2次。"),
+        (r"盈亏|\bp[n&]l\b|\brealized profit\b", "", greater, 0, "观察清单要求已实现盈亏严格大于0。"),
+    ):
+        pattern = rf"(?:{key})\s*(?:is |of )?({operator})\s*(-?\d+(?:\.\d+)?)\s*{suffix}"
+        for op, value in re.findall(pattern, normalized):
+            if op not in accepted or Decimal(value) != expected:
+                raise AgentError("NEEDS_CLARIFICATION", error, 200)
+
+
+def _english_scenario(text):
+    """Mirror the business capabilities for English free text, independently of UI locale."""
+    text = text.lower()
+    wallet = re.search(r"\bwallets?\b", text)
+    win_rate = re.search(r"\bwin[ -]?rates?\b", text)
+    if re.search(r"\bwatch[ -]?list\b", text) or (win_rate and re.search(r"\b(?:screen|filter)\b", text)):
+        if re.search(r"\b(?:q6|(?:these|those|previous|original|above) (?:top )?20)\b", text):
+            return "diverse_watchlist"
+        return "filtered_watchlist"
+    if not wallet and not re.search(r"\bsolana\b", text):
+        return None
+    if re.search(r"\btop\s*\d+", text):
+        if re.search(
+            r"\b(?:maximum|maximal|greatest|largest|biggest) (?:differences?|diversity)\b"
+            r"|\bmost (?:different|diverse|dissimilar)\b", text
+        ):
+            return "max_diverse_wallets"
+        if re.search(r"\b(?:diverse|diversity|distinct|representatives?|different)\b", text):
+            return "diverse_wallets"
+    if re.search(r"\b(?:similar|similarity|closest|nearest|close to|alike)\b", text):
+        if re.search(r"\b(?:two|2|dual)[ -](?:angles?|views?|perspectives?|groups?)\b", text):
+            return "similar_multi_view"
+        if EACH_METRIC.search(text):
+            return "similar_per_metric"
+        if re.search(r"\b(?:previous|earlier|these|those|q[46])\b", text) and re.search(
+            r"\b(?:sort|rank|re-?rank|reorder)\b", text
+        ):
+            return "similar_rerank"
+        if re.search(r"\bsteady\b", text):
+            return "similar_steady"
+        long_window = 180 in _windows(text) or re.search(r"\blong[ -]term\b", text)
+        return "similar_long" if long_window else "similar_short"
+    if _windows(text) == {30, 180} and re.search(r"\b(?:compare|comparison|differences?|vs|versus)\b", text):
+        return "wallet_period_compare"
+    if re.search(r"\b(?:top\s*\d+|highest|best|most profitable|rank(?:ing)?|leaderboard)\b", text):
+        if win_rate:
+            return "top_win_rate"
+        if re.search(r"\b(?:p[n&]l|profits?|profitable|earnings?|returns?)\b", text):
+            return "top_wallets"
+    if re.search(r"\b(?:3|three)[ -](?:sentences?|points?)\b", text):
+        return "wallet_profile"
+    if re.search(r"\b(?:transaction (?:details|history|records)|on-chain transactions)\b", text):
+        return "wallet_links"
+    if re.search(r"\b(?:evaluat\w*|assess\w*|perform(?:ance|ing|ed)?|summari[sz]e)\b", text):
+        return "performance"
+    return None
 
 
 def scenario_for(text):
@@ -84,7 +184,7 @@ def scenario_for(text):
         return "performance"
     if re.search(r"交易详情|具体交易|交易记录|链上交易", text):
         return "wallet_links"
-    return None
+    return _english_scenario(text)
 
 
 def reconcile_similarity_route(text, rule_scenario, route, explicit):
@@ -100,15 +200,15 @@ def reconcile_similarity_route(text, rule_scenario, route, explicit):
     # Q9's explicit four independent TopK searches are a different query from
     # ordinary/multiview similarity. Resolve only this complete, unambiguous
     # current task, within the same read-only similarity capability family.
-    windows = set(int(w) for w in re.findall(r"(?<!\d)(30|180)\s*(?:天|[dD])", text))
+    windows = _windows(text)
     if (
         rule_scenario == "similar_per_metric"
         and route.intent == "similar_wallet"
         and route.scenario in ordinary | {"similar_multi_view", "similar_per_metric"}
         and set(mentioned_metrics(text)) == {"pnl", "roi", "win_rate", "trade_count"}
-        and re.search(r"分别|每个指标|各项指标", text)
-        and re.search(r"最接近(?:的)?\s*[1-3]\s*个", text)
-        and re.search(r"合并.*去重|去重.*合并", text)
+        and EACH_METRIC.search(text)
+        and _per_metric_counts(text) & {1, 2, 3}
+        and DEDUPLICATE.search(text)
         and windows in (set(), {30})
         and explicit.get("window_days") in {None, 30}
     ):
@@ -117,12 +217,13 @@ def reconcile_similarity_route(text, rule_scenario, route, explicit):
         return BusinessRoute.model_validate({**route.model_dump(), "scenario": "similar_per_metric", "window_days": 30})
     if rule_scenario not in ordinary or route.scenario not in ordinary or route.intent != "similar_wallet":
         return route
-    if len(windows) != 1:
+    if windows not in ({30}, {180}):
         return route
     window = windows.pop()
     if explicit.get("window_days") not in {None, window}:
         return route
-    canonical = "similar_short" if window == 30 else "similar_steady" if "稳健" in text else "similar_long"
+    steady = re.search(r"稳健|\bsteady\b", text, re.I)
+    canonical = "similar_short" if window == 30 else "similar_steady" if steady else "similar_long"
     if rule_scenario != canonical:
         return route
     return BusinessRoute.model_validate({**route.model_dump(), "scenario": canonical, "window_days": window})
@@ -199,7 +300,7 @@ class Router:
             raise AgentError("NEEDS_CLARIFICATION", "明确参数与问题中的钱包不一致。", 200)
         if not address and unique:
             address = unique[0]
-        if not address and re.search(r"这个|该钱包|这个钱包", text):
+        if not address and re.search(r"这个|该钱包|这个钱包|\b(?:this|that|the same) wallet\b", text, re.I):
             address = next(
                 (
                     r["context_summary"].get("wallet_ref")
@@ -208,8 +309,8 @@ class Router:
                 ),
                 None,
             )
-        windows = set(int(w) for w in re.findall(r"(?<!\d)(30|180)\s*(?:天|[dD])", text))
-        if len(windows) > 1 and scenario != "wallet_period_compare":
+        windows = _windows(text)
+        if windows - {30, 180} or (len(windows) > 1 and scenario != "wallet_period_compare"):
             raise AgentError("NEEDS_CLARIFICATION", "请明确唯一统计窗口，或明确要求双窗口比较。", 200)
         window = explicit.get("window_days")
         # Model-extracted slots are subordinate to explicit parameters and literal user text.
@@ -250,30 +351,30 @@ class Router:
                 )
             )
         limit = explicit.get("limit")
-        question_count = re.search(r"(\d+)\s*个", text)
+        question_count = WALLET_COUNT.search(text)
         if scenario in {"top_wallets", "top_win_rate"}:
             top_count = re.search(r"(?<![A-Za-z0-9])top\s*(\d+)(?!\d)", text, re.I)
             top_count = top_count or re.search(r"前\s*(\d+)\s*(?:个)?\s*钱包", text)
             if top_count:
-                if question_count and question_count[1] != top_count[1]:
+                if any(n != top_count[1] for n in WALLET_COUNT.findall(text)):
                     raise AgentError("NEEDS_CLARIFICATION", "问题包含不一致的榜单数量。", 200)
                 question_count = top_count
         if scenario in {"diverse_wallets", "max_diverse_wallets"}:
             # Top20 is the pool size, not the requested number of representatives.
-            counts = re.findall(r"(\d+)\s*个", text)
-            requested = [int(n) for n in counts if int(n) != 20]
-            question_count = re.search(r"(\d+)", str(requested[-1])) if requested else None
+            requested = [m for m in WALLET_COUNT.finditer(text) if int(m[1]) != 20]
+            question_count = requested[-1] if requested else None
         per_metric_limit = 1
         if scenario == "similar_per_metric":
-            counts = re.findall(r"(?:最接近|最近)(?:的)?\s*(\d+)\s*个", text)
-            stated = {int(count) for count in counts}
+            stated = _per_metric_counts(text)
             if len(stated) > 1:
                 raise AgentError("NEEDS_CLARIFICATION", "请明确每项指标统一选取的钱包数量。", 200)
             per_metric_limit = explicit.get("per_metric_limit", next(iter(stated), 3))
             if not 1 <= per_metric_limit <= 3 or (stated and stated != {per_metric_limit}):
                 raise AgentError("NEEDS_CLARIFICATION", "逐指标查询每项支持1至3个，请保持文字与参数一致。", 200)
             merged_limit = per_metric_limit * 4
-            caps = {int(n) for n in re.findall(r"(?:最多|至多)\s*(\d+)\s*个", text)}
+            caps = {int(n) for n in re.findall(
+                r"(?:最多|至多|up to|at most)\s*(\d+)\s*(?:个|(?:unique )?wallets?\b)", text, re.I
+            )}
             if (explicit.get("limit") not in {None, merged_limit}
                     or (caps and caps != {merged_limit})
                     or (route and route.limit not in {None, per_metric_limit, merged_limit})):
@@ -283,6 +384,11 @@ class Router:
         if scenario in {"diverse_watchlist", "filtered_watchlist"}:
             # "这20个" is the source pool, whereas "最多10个" is the output limit.
             question_count = re.search(r"(?:最多|至多|给我|返回|列出|生成|选出|筛选|挑)\s*(\d+)\s*个", text)
+            if not question_count and re.search(r"\bwallets?\b", text, re.I):
+                question_count = next(
+                    (m for m in WALLET_COUNT.finditer(text) if scenario != "diverse_watchlist" or int(m[1]) != 20),
+                    None,
+                )
         if (
             route
             and route.limit is not None
@@ -334,19 +440,7 @@ class Router:
             for key, value in {"min_pnl": "0", "min_win_rate": "0.70", "min_trades": 2}.items():
                 if key in explicit and Decimal(str(explicit[key])) != Decimal(str(value)):
                     raise AgentError("NEEDS_CLARIFICATION", "观察清单固定要求盈亏>0、胜率>70%、交易次数>=2。", 200)
-            for op, value in re.findall(
-                r"胜率\s*(高于|大于|超过|不低于|至少|低于|小于|不高于|至多|<=|≤|>=|≥|>|<|=)\s*(\d+(?:\.\d+)?)\s*%", text
-            ):
-                if op not in {"高于", "大于", "超过", ">"} or Decimal(value) != 70:
-                    raise AgentError("NEEDS_CLARIFICATION", "观察清单要求胜率严格高于70%。", 200)
-            for op, value in re.findall(r"交易(?:次数)?\s*(不少于|至少|大于|超过|少于|小于|等于|不超过|<=|≤|>=|≥|>|<|=)\s*(\d+)\s*次", text):
-                if op not in {"不少于", "至少", ">=", "≥"} or int(value) != 2:
-                    raise AgentError("NEEDS_CLARIFICATION", "观察清单要求交易次数不少于2次。", 200)
-            for op, value in re.findall(
-                r"(?:已实现盈亏|盈亏)\s*(大于|高于|超过|小于|低于|不低于|等于|<=|≤|>=|≥|>|<|=)\s*(-?\d+(?:\.\d+)?)", text
-            ):
-                if op not in {"大于", "高于", "超过", ">"} or Decimal(value) != 0:
-                    raise AgentError("NEEDS_CLARIFICATION", "观察清单要求已实现盈亏严格大于0。", 200)
+            _check_watchlist_thresholds(text)
         if scenario == "watchlist":
             if window != 30 or limit > 10:
                 raise AgentError("NEEDS_CLARIFICATION", "观察清单使用30天且最多10个。", 200)

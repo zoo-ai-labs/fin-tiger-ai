@@ -12,7 +12,7 @@ from smart_money_agent.questions import q3, q7
 @pytest.fixture
 async def mock_client():
     async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=create_mock_app(api_key="")), base_url="http://mock"
+        transport=httpx.ASGITransport(app=create_mock_app(api_key="", locale="zh")), base_url="http://mock"
     ) as client:
         yield client
 
@@ -182,7 +182,7 @@ class TestMockHttpApi:
 
         monkeypatch.setattr(Database, "__init__", reject_database)
         monkeypatch.setattr(httpcore.AsyncConnectionPool, "handle_async_request", reject_external)
-        app = create_mock_app(api_key="")
+        app = create_mock_app(api_key="", locale="zh")
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url="http://mock"
         ) as client:

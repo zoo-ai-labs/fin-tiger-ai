@@ -31,7 +31,7 @@ test('browser uses /v1/chat and only contract fields; retry preserves exact body
   const fetchImpl = async (url, options) => {
     assert.equal(url, '/v1/chat');
     assert.equal(options.method, 'POST');
-    assert.deepEqual(options.headers, { 'Content-Type': 'application/json' });
+    assert.deepEqual(options.headers, { 'Content-Type': 'application/json', 'Accept-Language': 'en' });
     bodies.push(options.body);
     return json(envelope(request));
   };
@@ -103,6 +103,7 @@ test('end to end: browser client → proxy → backend; inject key and preserve 
     hits++;
     assert.equal(req.url, '/v1/chat');
     assert.equal(req.headers['x-api-key'], 'test-server-secret');
+    assert.equal(req.headers['accept-language'], 'en');
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     assert.deepEqual(JSON.parse(Buffer.concat(chunks)), request);
@@ -124,6 +125,27 @@ test('end to end: browser client → proxy → backend; inject key and preserve 
   assert.equal(blocked.status, 403);
   assert.equal(hits, 2);
   assert.equal((await fetch(frontend + '/health/ready')).status, 404);
+});
+
+test('proxy passes only supported language codes and localizes its own errors', async (t) => {
+  const languages = [];
+  const backend = await listen(t, (req, res) => {
+    languages.push(req.headers['accept-language']);
+    res.end('invalid response');
+  });
+  const proxy = createChatProxy({ backendUrl: backend, apiKey: 'test-key', defaultLocale: 'zh' });
+  const frontend = await listen(t, (req, res) => proxy(req, res, () => res.writeHead(404).end()));
+  for (const requested of ['en', 'zh', 'unsupported']) {
+    const result = await fetch(frontend + '/v1/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept-Language': requested }, body: '{}',
+    });
+    assert.equal(result.status, 502);
+    const { message, disclaimer } = await result.json();
+    for (const text of [message, disclaimer]) {
+      assert.equal(/\p{Script=Han}/u.test(text), requested !== 'en');
+    }
+  }
+  assert.deepEqual(languages, ['en', 'zh', 'zh']);
 });
 
 test('proxy rejects missing configuration, wrong methods, oversized payloads and invalid upstream responses', async (t) => {

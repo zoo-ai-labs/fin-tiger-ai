@@ -13,7 +13,11 @@ for (const name of ['.env.production.local', '.env.production', '.env.local', '.
 }
 Object.assign(process.env, provided);
 const dist = resolve(root, 'dist');
-const proxy = createChatProxy({ backendUrl: process.env.CHAT_BACKEND_URL, apiKey: process.env.CHAT_API_KEY });
+const proxy = createChatProxy({
+  backendUrl: process.env.CHAT_BACKEND_URL,
+  apiKey: process.env.CHAT_API_KEY,
+  defaultLocale: process.env.AGENT_QUESTION_LOCALE,
+});
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 const server = createServer((req, res) => {

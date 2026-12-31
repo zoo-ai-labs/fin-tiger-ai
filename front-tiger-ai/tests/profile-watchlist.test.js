@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 
 test('Q8 and Q9 use only four performance metrics', async t => {
-  const vite=await createServer({configFile:false,plugins:[react()],server:{host:'127.0.0.1',middlewareMode:true,hmr:false,watch:null},appType:'custom'});
+  const vite=await createServer({configFile: false, define: { __QUESTION_LOCALE__: '"zh"' },plugins:[react()],server:{host:'127.0.0.1',middlewareMode:true,hmr:false,watch:null},appType:'custom'});
   t.after(()=>vite.close());
   const {default:ChatResult}=await vite.ssrLoadModule('/src/components/ChatResult.jsx');
   const item={rank:1,wallet_address:'example-wallet',pnl_sol:'42.00',roi:'0.4',win_rate:'0.8',trade_count:12,

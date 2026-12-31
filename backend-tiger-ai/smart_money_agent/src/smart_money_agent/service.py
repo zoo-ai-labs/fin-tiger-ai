@@ -9,6 +9,8 @@ from psycopg_pool import PoolTimeout
 from smart_money_agent.errors import AgentError, Forbidden
 from smart_money_agent.llm.budget import NETWORK_BUDGET, RetryBudget, structured_call
 from smart_money_agent.models import DemoReply
+from smart_money_agent.i18n import localized
+from smart_money_agent.locales import active_locale
 from smart_money_agent.responses import ChatResponse, Meta, envelope, error_response, render_data
 from smart_money_agent.routing import Router, UNKNOWN
 from smart_money_agent.agent import AgentContext
@@ -65,6 +67,7 @@ class ChatService:
             NETWORK_BUDGET.reset(token)
 
     async def _handle(self, request, principal):
+        locale = active_locale.get() or self.settings.question_locale
         async with self.sessions.lock(principal, request) as conn:
             previous, token = await self.sessions.begin(conn, principal, request)
             if token is None:
@@ -80,20 +83,20 @@ class ChatService:
                 }.get(response.get("scenario"))
                 if required_policy and (response.get("meta") or {}).get("answer_policy") != required_policy:
                     error = AgentError("QUERY_VERSION_CHANGED", "回答指标口径已更新，请使用新请求重新查询。", 409)
-                    return error_response(error, request), 409
+                    return localized(error_response(error, request), locale), 409
                 if (
                     response.get("scenario") == "diverse_wallets"
                     and ((response.get("meta") or {}).get("diversity_diagnostics") or {}).get("explanation_policy")
                     != "win-pnl-first-two-sentences-v1"
                 ):
                     error = AgentError("QUERY_VERSION_CHANGED", "差异说明版本已更新，请使用新请求重新查询。", 409)
-                    return error_response(error, request), 409
+                    return localized(error_response(error, request), locale), 409
                 if (
                     response.get("scenario") in {"similar_short", "similar_long", "similar_steady", "similar_rerank"}
                     and (response.get("meta") or {}).get("similarity_version") != "performance4-log-z-cosine-v1"
                 ):
                     error = AgentError("QUERY_VERSION_CHANGED", "相似度计算版本已更新，请使用新请求重新查询。", 409)
-                    return error_response(error, request), 409
+                    return localized(error_response(error, request), locale), 409
                 comparison_policy = {
                     "similar_multi_view": "dual-view-cosine-v2",
                     "similar_per_metric": "single-metric-absolute-v3",
@@ -101,10 +104,10 @@ class ChatService:
                 }.get(response.get("scenario"))
                 if comparison_policy and response.get("status") in {"ok", "partial"} and ((response.get("meta") or {}).get("comparison_diagnostics") or {}).get("policy_version") != comparison_policy:
                     error = AgentError("QUERY_VERSION_CHANGED", "比较规则已更新，请使用新请求重新查询。", 409)
-                    return error_response(error, request), 409
+                    return localized(error_response(error, request), locale), 409
                 if comparison_policy and (response.get("meta") or {}).get("rag_mode") != self.settings.rag_mode:
                     error = AgentError("QUERY_VERSION_CHANGED", "RAG模式已切换，请使用新请求重新查询。", 409)
-                    return error_response(error, request), 409
+                    return localized(error_response(error, request), locale), 409
                 return response, HTTP_CODES.get(response["code"], 200) if response[
                     "status"
                 ] == "error" else 200
@@ -127,7 +130,7 @@ class ChatService:
                                     is_mock=True,
                                 ).model_dump(),
                             )
-                            response = ChatResponse.model_validate(response).model_dump(
+                            response = ChatResponse.model_validate(localized(response, locale)).model_dump(
                                 mode="json", by_alias=True
                             )
                             with observe("response.persist"):
@@ -297,7 +300,7 @@ class ChatService:
                         )
                     response["meta"]["trace_id"] = current_trace_id()
                     with observe("response.validate", as_type="guardrail"):
-                        response = ChatResponse.model_validate(response).model_dump(
+                        response = ChatResponse.model_validate(localized(response, locale)).model_dump(
                             mode="json", by_alias=True
                         )
                     # 先保存最终响应，再记录成功/返回；保存失败不能向客户端交付市场答案。
@@ -324,7 +327,7 @@ class ChatService:
                     "request_failed", request_id=str(request.request_id), error_type=type(exc).__name__
                 )
                 error = AgentError("INTERNAL_ERROR", "请求未能安全完成，请稍后重试。", 500, False)
-            response = error_response(error, request)
+            response = localized(error_response(error, request), locale)
             response["meta"]["trace_id"] = current_trace_id()
             try:
                 with observe("response.persist_error"):
@@ -336,7 +339,7 @@ class ChatService:
                     "finalization_failed", request_id=str(request.request_id), error_type=type(exc).__name__
                 )
                 error = AgentError("DB_UNAVAILABLE", "最终响应未能持久化，请稍后重试同一请求。", 503, True)
-                response = error_response(error, request)
+                response = localized(error_response(error, request), locale)
                 response["meta"]["trace_id"] = current_trace_id()
             self.audit.emit(
                 "tool_denied" if isinstance(error, Forbidden) else "request_failed",

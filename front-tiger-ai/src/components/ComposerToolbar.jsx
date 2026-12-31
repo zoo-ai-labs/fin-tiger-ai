@@ -1,4 +1,5 @@
 import { ChevronDown, Trade, Brain, Expand, Clock, ArrowUp } from './icons.jsx';
+import { zh } from '../locale.js';
 import './ComposerToolbar.css';
 
 export default function ComposerToolbar({ canSend, onSubmit }) {
@@ -12,15 +13,15 @@ export default function ComposerToolbar({ canSend, onSubmit }) {
         </button>
         <button className="pill" type="button">
           <Trade />
-          Trade
+          {zh ? '交易' : 'Trade'}
         </button>
-        <button className="round" type="button" aria-label="Reasoning">
+        <button className="round" type="button" aria-label={zh ? '推理' : 'Reasoning'}>
           <Brain />
         </button>
-        <button className="round round--square" type="button" aria-label="Open in new tab">
+        <button className="round round--square" type="button" aria-label={zh ? '在新标签页中打开' : 'Open in new tab'}>
           <Expand />
         </button>
-        <button className="round" type="button" aria-label="History">
+        <button className="round" type="button" aria-label={zh ? '历史记录' : 'History'}>
           <Clock />
         </button>
       </div>
@@ -28,7 +29,7 @@ export default function ComposerToolbar({ canSend, onSubmit }) {
       <button
         className={'send' + (canSend ? ' send--on' : '')}
         type="button"
-        aria-label="Send"
+        aria-label={zh ? '发送' : 'Send'}
         disabled={!canSend}
         onClick={onSubmit}
       >

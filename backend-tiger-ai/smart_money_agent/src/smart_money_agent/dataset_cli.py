@@ -22,6 +22,8 @@ from smart_money_agent.models import validate_address
 from smart_money_agent.responses import ChatResponse, Meta, envelope
 from smart_money_agent.routing import UNKNOWN
 from smart_money_agent import questions
+from smart_money_agent.locales import configured_locale
+from smart_money_agent.i18n import localized
 from smart_money_agent.dataset_comparison_reference import reference_comparison, reference_representatives
 
 FORMAT = "thirteen-question-sql-dataset-v2"
@@ -49,23 +51,24 @@ def oracle_hash():
                    "comparison_selection": files("smart_money_agent").joinpath("dataset_comparison_reference.py").read_text()})
 
 
-def definitions(short=SHORT, long=LONG):
+def definitions(short=SHORT, long=LONG, *, locale=None):
+    locale = configured_locale(locale)
     validate_address(short)
     validate_address(long)
     return [
-        ("Q1", "top_wallets", "rank_query", 30, 8, questions.q1()),
-        ("Q2", "top_wallets", "rank_query", 180, 8, questions.q2()),
-        ("Q3", "top_win_rate", "rank_query", 30, 3, questions.q3()),
-        ("Q4", "similar_short", "similar_wallet", 30, 2, questions.q4(short)),
-        ("Q5", "similar_long", "similar_wallet", 180, 5, questions.q5(long)),
-        ("Q6", "diverse_wallets", "similar_wallet", 30, 5, questions.q6()),
-        ("Q7", "metric_definitions", "metric_explain", None, 4, questions.q7()),
-        ("Q8", "similar_multi_view", "similar_wallet", 30, 5, questions.q8(short)),
-        ("Q9", "similar_per_metric", "similar_wallet", 30, 12, questions.q9(short)),
-        ("Q10", "max_diverse_wallets", "similar_wallet", 30, 5, questions.q10()),
-        ("Q11", "wallet_profile", "wallet_evaluate", 180, 1, questions.q11(long)),
-        ("Q12", "filtered_watchlist", "rank_query", 30, 10, questions.q12()),
-        ("Q13", "unknown", "unknown", None, 0, questions.q13()),
+        ("Q1", "top_wallets", "rank_query", 30, 8, questions.q1(locale=locale)),
+        ("Q2", "top_wallets", "rank_query", 180, 8, questions.q2(locale=locale)),
+        ("Q3", "top_win_rate", "rank_query", 30, 3, questions.q3(locale=locale)),
+        ("Q4", "similar_short", "similar_wallet", 30, 2, questions.q4(short, locale=locale)),
+        ("Q5", "similar_long", "similar_wallet", 180, 5, questions.q5(long, locale=locale)),
+        ("Q6", "diverse_wallets", "similar_wallet", 30, 5, questions.q6(locale=locale)),
+        ("Q7", "metric_definitions", "metric_explain", None, 4, questions.q7(locale=locale)),
+        ("Q8", "similar_multi_view", "similar_wallet", 30, 5, questions.q8(short, locale=locale)),
+        ("Q9", "similar_per_metric", "similar_wallet", 30, 12, questions.q9(short, locale=locale)),
+        ("Q10", "max_diverse_wallets", "similar_wallet", 30, 5, questions.q10(locale=locale)),
+        ("Q11", "wallet_profile", "wallet_evaluate", 180, 1, questions.q11(long, locale=locale)),
+        ("Q12", "filtered_watchlist", "rank_query", 30, 10, questions.q12(locale=locale)),
+        ("Q13", "unknown", "unknown", None, 0, questions.q13(locale=locale)),
     ]
 
 
@@ -181,13 +184,18 @@ async def reference(conn, spec, source, config):
         meta.answer_policy = "filtered-watchlist-four-metrics-v1"
     answer = envelope(status=status, code=code, intent=intent, scenario=None if qid == "Q13" else scenario,
                       message=UNKNOWN if qid == "Q13" else "文字内容待人工审核。", data=data, meta=meta.model_dump())
-    return ChatResponse.model_validate(answer).model_dump(mode="json"), constraints
+    locale = config.get("question_locale", "zh")
+    return ChatResponse.model_validate(localized(answer, locale)).model_dump(mode="json"), constraints
 
 
-async def generate(conn, dataset_version, *, batch_id=None, short=SHORT, long=LONG, minimum_closes=20):
+async def generate(conn, dataset_version, *, batch_id=None, short=SHORT, long=LONG, minimum_closes=20, locale=None):
     if not dataset_version.strip() or len(dataset_version) > 100:
         raise ValueError("dataset_version must contain 1..100 characters")
     config = {"short_wallet": validate_address(short), "long_wallet": validate_address(long), "minimum_closes": minimum_closes}
+    locale = configured_locale(locale)
+    # Historical Chinese datasets had no locale key. Keep their frozen records byte-compatible.
+    if locale != "zh":
+        config["question_locale"] = locale
     if type(minimum_closes) is not int or not 1 <= minimum_closes <= 1000:
         raise ValueError("minimum_closes must be an integer in 1..1000")
     snap = await snapshot(conn, batch_id)
@@ -197,7 +205,7 @@ async def generate(conn, dataset_version, *, batch_id=None, short=SHORT, long=LO
               "oracle_version": ORACLE_VERSION, "oracle_hash": oracle_hash()}
     rows = []
     oracle_names = {"Q1": "top", "Q2": "top", "Q3": "win_rate", "Q4": "similar", "Q5": "similar", "Q6": "diverse", "Q11": "evaluate", "Q12": "filtered_watchlist"}
-    for spec in definitions(short, long):
+    for spec in definitions(short, long, locale=locale):
         qid, scenario, _, window, limit, message = spec
         answer, constraints = await reference(conn, spec, source, config)
         expected = Expected(scenario=None if qid == "Q13" else scenario, code=answer["code"], window_days=window,
@@ -340,7 +348,8 @@ async def validate(dsn, dataset_version, *, require_active=True, require_fresh=F
                         )
                     check("unchanged_market_facts", await fingerprint(conn, source["batch_id"]) == source["fingerprint"])
                     regenerated = await generate(conn, dataset_version, batch_id=source["batch_id"],
-                                                 short=config["short_wallet"], long=config["long_wallet"], minimum_closes=config["minimum_closes"])
+                                                 short=config["short_wallet"], long=config["long_wallet"], minimum_closes=config["minimum_closes"],
+                                                 locale=config.get("question_locale", "zh"))
                     for expected in regenerated:
                         qid = expected["case_id"]
                         if qid not in by_id:
@@ -453,7 +462,7 @@ def main():
     async def run():
         dsn = resolve_dsn(args.env_file)
         if args.action in {"preview", "build"}:
-            kwargs = {"batch_id": args.batch_id, "short": args.short_wallet, "long": args.long_wallet, "minimum_closes": args.minimum_closes}
+            kwargs = {"locale": configured_locale(env_file=args.env_file), "batch_id": args.batch_id, "short": args.short_wallet, "long": args.long_wallet, "minimum_closes": args.minimum_closes}
             if args.preview_file:
                 if args.action != "build":
                     raise ValueError("preview-file is only supported by build")
@@ -466,7 +475,7 @@ def main():
                 cfg = truth["builder_config"]
                 if args.batch_id and args.batch_id != truth["source"]["batch_id"]:
                     raise ValueError("explicit batch does not match preview")
-                kwargs.update(batch_id=truth["source"]["batch_id"], short=cfg["short_wallet"], long=cfg["long_wallet"], minimum_closes=cfg["minimum_closes"], expected_hash=reviewed["dataset_hash"])
+                kwargs.update(locale=cfg.get("question_locale", "zh"), batch_id=truth["source"]["batch_id"], short=cfg["short_wallet"], long=cfg["long_wallet"], minimum_closes=cfg["minimum_closes"], expected_hash=reviewed["dataset_hash"])
             result = await (preview if args.action == "preview" else build)(dsn, args.dataset_version, **kwargs)
         elif args.action == "validate":
             result = await validate(dsn, args.dataset_version, require_active=not args.allow_inactive,

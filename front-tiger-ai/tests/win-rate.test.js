@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 
 test('win-rate ranking renders SQL-certified percentages and preserves server results', async (t) => {
-  const vite = await createServer({ configFile: false, plugins: [react()],
+  const vite = await createServer({ configFile: false, define: { __QUESTION_LOCALE__: '"zh"' }, plugins: [react()],
     server: { host: '127.0.0.1', middlewareMode: true, hmr: false, watch: null }, appType: 'custom' });
   t.after(() => vite.close());
   const { default: ChatResult } = await vite.ssrLoadModule('/src/components/ChatResult.jsx');

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import ComposerToolbar from './ComposerToolbar.jsx';
+import { zh } from '../locale.js';
 import './Composer.css';
 
 export default function Composer({ value, onChange, onSubmit, pending }) {
@@ -21,7 +22,7 @@ export default function Composer({ value, onChange, onSubmit, pending }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Ask FinTiger AI"
+        placeholder={zh ? '向 FinTiger AI 提问' : 'Ask FinTiger AI'}
         spellCheck="false"
         autoComplete="off"
       />

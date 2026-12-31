@@ -501,6 +501,7 @@ async def execute(dsn, run_id, settings, *, base_url=None, model=None):
                             try:
                                 response = await client.post(
                                     "/v1/chat",
+                                    headers={"Accept-Language": row["ground_truth"].get("builder_config", {}).get("question_locale", "zh")},
                                     json={
                                         "message": turn["message"],
                                         "request_id": request_id,

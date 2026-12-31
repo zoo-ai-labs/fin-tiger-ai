@@ -1,18 +1,74 @@
-"""Current Q1–Q13 and legacy source-bound watchlist wording shared by evaluations and integration tests."""
+"""Bilingual Q1–Q13 shortcuts shared by the UI, evaluation datasets and tests."""
+
+from importlib.resources import files
+import json
+
+from smart_money_agent.locales import configured_locale
 
 SHORT_WALLET = "9rMH2XFbqzb7yPfhAUEU2zV7BEE7Hu44Xuw29DHvxTuZ"
 STEADY_WALLET = "8Q4xJWeLxbjXZL8U4FDBEN39wGbELezXiVh1Tt1ryFFd"
+_QUESTIONS = json.loads(files("smart_money_agent").joinpath("fixtures/questions.json").read_text(encoding="utf-8"))
 
 
-def q3():
-    return "最近30天Solana胜率TOP3的钱包地址？"
+def question(qid, *, locale=None, short=SHORT_WALLET, long=STEADY_WALLET):
+    text = _QUESTIONS[qid][configured_locale(locale)]
+    if qid in {"Q4", "Q8", "Q9"}:
+        return text.replace(SHORT_WALLET, str(short))
+    if qid in {"Q5", "Q11"}:
+        return text.replace(STEADY_WALLET, str(long))
+    return text
 
 
-def q4(wallet=SHORT_WALLET):
-    return (
-        f"帮我找最多2个与钱包 {wallet} 最近30天交易表现最接近的钱包，"
-        "并用一句话总结它们的共同表现；"
-    )
+def q1(*, locale=None):
+    return question("Q1", locale=locale)
+
+
+def q2(*, locale=None):
+    return question("Q2", locale=locale)
+
+
+def q3(*, locale=None):
+    return question("Q3", locale=locale)
+
+
+def q4(wallet=SHORT_WALLET, *, locale=None):
+    return question("Q4", locale=locale, short=wallet)
+
+
+def q5(wallet=STEADY_WALLET, *, locale=None):
+    return question("Q5", locale=locale, long=wallet)
+
+
+def q6(*, locale=None):
+    return question("Q6", locale=locale)
+
+
+def q7(*, locale=None):
+    return question("Q7", locale=locale)
+
+
+def q8(wallet=SHORT_WALLET, *, locale=None):
+    return question("Q8", locale=locale, short=wallet)
+
+
+def q9(wallet=SHORT_WALLET, *, locale=None):
+    return question("Q9", locale=locale, short=wallet)
+
+
+def q10(*, locale=None):
+    return question("Q10", locale=locale)
+
+
+def q11(wallet=STEADY_WALLET, *, locale=None):
+    return question("Q11", locale=locale, long=wallet)
+
+
+def q12(*, locale=None):
+    return question("Q12", locale=locale)
+
+
+def q13(*, locale=None):
+    return question("Q13", locale=locale)
 
 
 def legacy_steady(wallet=STEADY_WALLET):
@@ -28,61 +84,8 @@ LEGACY_RERANK = (
 )
 
 
-def q5(wallet=STEADY_WALLET):
-    return (
-        f"找最多5个与钱包 {wallet} 最近180天交易表现最接近的钱包，"
-        "用一句话总结返回钱包体现交易表现的共同特点；"
-    )
-
-
-def q6():
-    return (
-        "查询最近30天Solana已实现盈亏前20钱包，从中选出5个交易表现差异化的钱包，"
-        "请用两句话概括它们的差异，然后展示各自的指标。"
-    )
-
-
-def q7():
-    return "请解释 PnL、胜率、ROI、交易次数这四个交易指标分别是什么意思？"
-
-
-def q11(wallet="8Q4xJWeLxbjXZL8U4FDBEN39wGbELezXiVh1Tt1ryFFd"):
-    return (
-        f"根据已经查询到的数据，请用3句话概括钱包 {wallet}最近180天的收益、交易次数和数据解读时需要注意的地方。"
-    )
-
-
-def q12():
-    return "筛选最近30天已实现盈亏大于0、胜率高于70%、交易次数不少于2次的钱包，按盈亏从高到低，给我最多10个的观察清单。"
-
-
 def q9_from_q6():
     return (
         "在上面Q6得到的这20个钱包范围内，帮我筛选最近30天已实现盈亏大于0、"
         "胜率高于70%、交易次数不少于2次的钱包，按已实现盈亏从高到低，生成最多10个钱包的观察清单。"
     )
-
-
-def q1():
-    return "最近30天Solana已实现盈亏TOP8的钱包地址？"
-
-
-def q2():
-    return "最近180天Solana已实现盈亏TOP8的钱包地址？"
-
-
-def q8(wallet=SHORT_WALLET):
-    return (f"以目标钱包{wallet}最近30天数据为参照，分别从‘PnL与ROI’‘胜率与交易次数’两个角度找相近钱包，"
-            "合并后最多返回5个，并标注相近角度。")
-
-
-def q9(wallet=SHORT_WALLET):
-    return (f"分别找出与目标钱包{wallet}最近30天的PnL、ROI、胜率、交易次数最接近的3个钱包，合并去重后展示最多12个，并标注各自在哪些指标上接近。")
-
-
-def q10():
-    return "从最近30天PnL前20的钱包中，选出四项指标表现差异最大的5个钱包。"
-
-
-def q13():
-    return "今天上海天气怎么样？"

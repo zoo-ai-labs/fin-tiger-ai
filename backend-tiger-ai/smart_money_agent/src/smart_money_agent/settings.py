@@ -12,6 +12,7 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
     environment: str = "dev"
+    question_locale: Literal["en", "zh"] = "en"
     demo_mode: bool = False
     input_guard_enabled: bool = True
     unknown_fallback_enabled: bool = True

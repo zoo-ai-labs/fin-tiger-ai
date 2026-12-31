@@ -83,6 +83,7 @@ async def prepare(stage_batch, wallets, case="complete"):
 @pytest.mark.parametrize("enabled", [False, True])
 @pytest.mark.parametrize("case", ["complete", "partial_missing", "all_missing", "equal", "zero_negative", "all_negative", "different_winners", "ties"])
 async def test_q6_api_explains_only_four_metrics(settings, chat, database, wallets, stage_batch, enabled, case):
+    settings = settings.model_copy(update={"question_locale": "zh"})
     batch = await prepare(stage_batch, wallets, case)
     app = create_app(settings.model_copy(update={"rag_optimization_enabled": enabled}))
     async with active_batch(database, batch), app.router.lifespan_context(app):

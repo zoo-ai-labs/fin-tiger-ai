@@ -83,6 +83,7 @@ async def test_definition_rejects_irrelevant_explicit_market_parameters(routing,
 
 
 async def test_live_adapter_definitions_work_without_active_market_snapshot(settings, database, chat):
+    settings = settings.model_copy(update={"question_locale": "zh"})
     endpoint = JevEndpoint()
     config = jev_settings(settings)
     model = LiveModel(config, httpx.AsyncClient(transport=httpx.MockTransport(endpoint)))

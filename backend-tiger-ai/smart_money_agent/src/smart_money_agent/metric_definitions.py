@@ -14,10 +14,10 @@ DEFINITIONS = (
      "统计窗口内有效买卖交易事件的数量，买入和卖出分别计数；它不等于交易币种数、盈利次数或已平仓交易数。"),
 )
 ALIASES = {
-    "pnl": r"(?<![A-Za-z0-9_])pnl(?![A-Za-z0-9_])|已实现盈亏|盈亏金额",
-    "win_rate": r"胜率",
-    "roi": r"(?<![A-Za-z0-9_])roi(?![A-Za-z0-9_])|投资回报率",
-    "trade_count": r"交易次数|交易笔数|交易数量|交易数",
+    "pnl": r"(?<![A-Za-z0-9_])p(?:n|&)l(?![A-Za-z0-9_])|\bprofit (?:and|or) loss\b|已实现盈亏|盈亏金额",
+    "win_rate": r"胜率|\bwin[ -]?rates?\b",
+    "roi": r"(?<![A-Za-z0-9_])roi(?![A-Za-z0-9_])|\breturn on investment\b|投资回报率",
+    "trade_count": r"交易次数|交易笔数|交易数量|交易数|\b(?:trade counts?|number of trades|trades)\b",
 }
 
 
@@ -42,6 +42,17 @@ def is_definition_question(text):
     remaining = text
     for pattern in ALIASES.values():
         remaining = re.sub(pattern, "", remaining, flags=re.I)
+    # Only accept standalone glossary prompts, e.g. "What is ROI?" but
+    # not "What is the ROI of this wallet?" or a ranking mentioning PnL.
+    if re.fullmatch(
+        r"\s*(?:please\s+)?(?:define|explain|what(?:'s| is| are| do| does)|"
+        r"how (?:is|are|do (?:you|we|i) calculate))\b"
+        r"(?:[\s,?!.&/]|\b(?:the|a|an|and|or|meaning|definitions?|of|"
+        r"these|four|trading|metrics?|realized|mean|stand for|calculated)\b)*",
+        remaining,
+        re.I,
+    ):
+        return True
     return bool(re.fullmatch(
         r"\s*(?:请)?(?:解释|介绍|说明)(?:一下)?[\s、，,和与及/]*"
         r"(?:这[四4]个(?:交易)?指标|这些(?:交易)?指标|等(?:交易)?指标)?[\s？?。！!]*",

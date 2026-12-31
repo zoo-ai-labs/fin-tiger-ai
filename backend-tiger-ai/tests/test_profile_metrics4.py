@@ -26,6 +26,7 @@ def question(wallet):
 
 
 async def test_q8_live_adapter_uses_only_four_metrics_and_exactly_three_sentences(settings, chat, wallets):
+    settings = settings.model_copy(update={"question_locale": "zh"})
     endpoint = JevEndpoint()
     model = LiveModel(jev_settings(settings), httpx.AsyncClient(transport=httpx.MockTransport(endpoint)))
     app = create_app(jev_settings(settings), model=model)

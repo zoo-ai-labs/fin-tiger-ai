@@ -16,6 +16,7 @@ from smart_money_agent.llm.providers import MockModel
 
 
 async def test_all_nine_questions(client, chat, wallets):
+    client.headers["Accept-Language"] = "zh"
     session = uuid4()
     w = wallets[0]
     questions = [
@@ -78,6 +79,7 @@ async def test_all_nine_questions(client, chat, wallets):
     ],
 )
 async def test_friendly_boundaries(client, chat, message, code):
+    client.headers["Accept-Language"] = "zh"
     out = (await chat(client, message)).json()
     assert out["code"] == code
     if code == "UNKNOWN_INTENT":
@@ -178,6 +180,7 @@ async def test_request_total_timeout(settings, chat):
 
 
 async def test_period_difference_is_sql_fact(client, chat, wallets):
+    client.headers["Accept-Language"] = "zh"
     out = (await chat(client, f"{wallets[0]}最近30天和180天的表现有什么区别？")).json()
     assert out["code"] == "OK" and "-680.00 SOL" in out["analysis"]["summary"]
     assert "不能据此判断收益稳定性" in out["analysis"]["summary"]

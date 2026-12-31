@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import TypingIndicator from './TypingIndicator.jsx';
 import ChatResult from './ChatResult.jsx';
+import { zh } from '../locale.js';
 import './MessageList.css';
 
 function RetryButton({ retryAt, pending, onRetry }) {
@@ -10,7 +11,9 @@ function RetryButton({ retryAt, pending, onRetry }) {
     return () => clearInterval(timer);
   }, [retryAt]);
   return <button className="retry-button" type="button" disabled={pending || seconds > 0} onClick={onRetry}>
-    {seconds > 0 ? `${seconds} 秒后可重试` : '重试此请求'}
+    {seconds > 0
+      ? (zh ? `${seconds} 秒后可重试` : `Retry in ${seconds}s`)
+      : (zh ? '重试此请求' : 'Retry')}
   </button>;
 }
 
@@ -22,7 +25,7 @@ export default function MessageList({ messages, pending, onRetry }) {
   }, [messages, pending]);
 
   return (
-    <div className="messages" role="log" aria-label="对话消息" aria-live="polite" aria-busy={pending}>
+    <div className="messages" role="log" aria-label={zh ? '对话消息' : 'Chat messages'} aria-live="polite" aria-busy={pending}>
       {messages.map((m) => (
         <div key={m.id} className={'msg msg--' + m.role}>
           <div className={'bubble' + (m.error ? ' bubble--error' : '')}>

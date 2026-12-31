@@ -31,6 +31,7 @@ class TestNineQuestionEndToEnd:
         ids=[f"Q{i}" for i in range(1, 10)],
     )
     async def test_business_question(self, client, chat, wallets, number, scenario, kind):
+        client.headers["Accept-Language"] = "zh"
         logger.info("business_case question=Q%s database=postgresql", number)
         session = uuid4()
         wallet = wallets[0]

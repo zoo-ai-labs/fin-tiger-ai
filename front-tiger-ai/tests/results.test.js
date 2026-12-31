@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react';
 
 test('result rendering preserves precision/nulls, degraded data, missing windows and plain wallet addresses', async (t) => {
   const vite = await createServer({
-    configFile: false, plugins: [react()],
+    configFile: false, define: { __QUESTION_LOCALE__: '"zh"' }, plugins: [react()],
     server: { host: '127.0.0.1', middlewareMode: true, hmr: false, watch: null },
     appType: 'custom',
   });

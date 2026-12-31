@@ -1,3 +1,5 @@
+import { locale, zh } from '../locale.js';
+
 const STATUSES = new Set(['ok', 'partial', 'no_data', 'unknown', 'needs_clarification', 'error']);
 
 export class ChatError extends Error {
@@ -20,7 +22,7 @@ export function createId() {
 export function createRequest(message, sessionId) {
   const text = message.trim();
   if (!text || [...text].length > 4000) {
-    throw new ChatError('请输入 1–4000 个字符的问题。', { code: 'INVALID_ARGUMENT' });
+    throw new ChatError(zh ? '请输入 1–4000 个字符的问题。' : 'Enter a question of 1–4,000 characters.', { code: 'INVALID_ARGUMENT' });
   }
   return { request_id: createId(), session_id: sessionId, message: text };
 }
@@ -31,7 +33,7 @@ export async function sendMessage(request, { fetchImpl = fetch, timeoutMs = 6500
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetchImpl('/v1/chat', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept-Language': locale },
       body: JSON.stringify(request), signal: controller.signal,
     });
     let data;
@@ -39,13 +41,13 @@ export async function sendMessage(request, { fetchImpl = fetch, timeoutMs = 6500
       data = await res.json();
     } catch (err) {
       if (controller.signal.aborted) throw err;
-      throw new ChatError('服务返回了无法识别的响应，请重试。', { code: 'INVALID_RESPONSE', retryable: true });
+      throw new ChatError(zh ? '服务返回了无法识别的响应，请重试。' : 'The service returned an unreadable response. Try again.', { code: 'INVALID_RESPONSE', retryable: true });
     }
     if (!data || !STATUSES.has(data.status) || typeof data.code !== 'string' ||
         typeof data.message !== 'string' ||
         (data.request_id != null && data.request_id !== request.request_id) ||
         (data.session_id != null && data.session_id !== request.session_id)) {
-      throw new ChatError('服务响应格式或会话标识不匹配。', { code: 'INVALID_RESPONSE', retryable: true });
+      throw new ChatError(zh ? '服务响应格式或会话标识不匹配。' : 'The response format or session ID did not match.', { code: 'INVALID_RESPONSE', retryable: true });
     }
     const retryAfter = Math.max(0, Number(data.error?.retry_after_seconds ?? res.headers.get('Retry-After')) || 0);
     if (!res.ok || data.status === 'error') {
@@ -58,7 +60,9 @@ export async function sendMessage(request, { fetchImpl = fetch, timeoutMs = 6500
     return data;
   } catch (err) {
     if (err instanceof ChatError) throw err;
-    throw new ChatError(controller.signal.aborted ? '请求超时，可使用原请求重试。' : '无法连接服务，请检查网络后重试。', {
+    throw new ChatError(controller.signal.aborted
+      ? (zh ? '请求超时，可使用原请求重试。' : 'The request timed out. You can retry it.')
+      : (zh ? '无法连接服务，请检查网络后重试。' : 'Unable to connect. Check your network and try again.'), {
       code: controller.signal.aborted ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR', retryable: true,
     });
   } finally {

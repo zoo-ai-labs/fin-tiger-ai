@@ -10,6 +10,9 @@
   border: 1px solid rgba(79, 227, 164, 0.18);
   color: #9fb6b1;
   font-size: 12.5px;
+  max-width: 100%;
+  line-height: 1.4;
+  text-wrap: balance;
   padding: 8px 14px;
   border-radius: 999px;
   transition: all 0.15s var(--ease);
@@ -18,4 +21,32 @@
 .chip:hover {
   color: var(--text);
   border-color: rgba(79, 227, 164, 0.5);
+}
+
+.examples {
+  flex-basis: 100%;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.examples summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding: 8px;
+  text-align: center;
+}
+
+.examples button {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--text-soft);
+  border-top: 1px solid var(--accent-line);
+}
+
+.examples button:hover {
+  background: var(--pill);
 }

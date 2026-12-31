@@ -53,6 +53,7 @@ services:
       dockerfile: smart_money_agent/Dockerfile
     environment:
       AGENT_ENVIRONMENT: dev
+      AGENT_QUESTION_LOCALE: ${AGENT_QUESTION_LOCALE:-en}
       AGENT_DEMO_MODE: ${AGENT_DEMO_MODE:-false}
       AGENT_INPUT_GUARD_ENABLED: ${AGENT_INPUT_GUARD_ENABLED:-true}
       AGENT_UNKNOWN_FALLBACK_ENABLED: ${AGENT_UNKNOWN_FALLBACK_ENABLED:-true}

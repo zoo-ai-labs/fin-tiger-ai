@@ -7,6 +7,10 @@ from contextlib import asynccontextmanager
 from ipaddress import ip_address
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from starlette.datastructures import Headers
+
+from smart_money_agent.i18n import DISCLAIMER_EN, localized
+from smart_money_agent.locales import active_locale, request_locale
 from pydantic import ValidationError
 from smart_money_agent.models import ChatRequest, strict_json
 from smart_money_agent.settings import Settings
@@ -89,13 +93,22 @@ class ChatTelemetryMiddleware:
 
 
 class BodyLimitMiddleware:
-    def __init__(self, app, limit=32768, error_meta=None):
+    def __init__(self, app, limit=32768, error_meta=None, default_locale="en"):
+        self.default_locale = default_locale
         self.app, self.limit = app, limit
         self.error_meta = error_meta or {}
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] != "POST":
             return await self.app(scope, receive, send)
+        locale = request_locale(Headers(raw=scope.get("headers", [])).get("accept-language"), self.default_locale)
+        token = active_locale.set(locale)
+        try:
+            await self._read(scope, receive, send, locale)
+        finally:
+            active_locale.reset(token)
+
+    async def _read(self, scope, receive, send, locale):
         chunks = []
         size = 0
         while True:
@@ -109,7 +122,9 @@ class BodyLimitMiddleware:
                 body = error_response(error)
                 body["meta"].update(self.error_meta)
                 body["meta"]["trace_id"] = current_trace_id()
-                return await JSONResponse(body, status_code=413)(scope, receive, send)
+                return await JSONResponse(
+                    localized(body, locale), status_code=413, headers={"Content-Language": locale}
+                )(scope, receive, send)
             chunks.append(chunk)
             if not message.get("more_body"):
                 break
@@ -153,7 +168,7 @@ def create_app(settings=None, model=None):
             await db.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(BodyLimitMiddleware)
+    app.add_middleware(BodyLimitMiddleware, default_locale=settings.question_locale)
     app.add_middleware(
         ChatTelemetryMiddleware,
         audit=audit,
@@ -178,6 +193,8 @@ def create_app(settings=None, model=None):
     async def chat(http: Request):
         response = await _chat(http)
         body = json.loads(response.body)
+        # Replays return the original stored language, even after a configuration change.
+        response.headers["Content-Language"] = "en" if body.get("disclaimer") == DISCLAIMER_EN else "zh"
         http.state.telemetry_result = {
             **({"response_content": body} if settings.langfuse_capture_content else {}),
             **{
@@ -259,24 +276,25 @@ def create_app(settings=None, model=None):
         body = error_response(error, request)
         body["meta"]["trace_id"] = current_trace_id()
         return JSONResponse(
-            body,
+            localized(body, active_locale.get() or settings.question_locale),
             status_code=error.http_status,
             headers={"Retry-After": str(error.retry_after)} if error.retry_after else None,
         )
 
     @app.get("/health/ready")
     async def ready(http: Request):
+        locale = request_locale(http.headers.get("accept-language"), settings.question_locale)
         if not hmac.compare_digest(
             http.headers.get("x-service-key", ""), settings.ready_key.get_secret_value()
         ):
             return JSONResponse(
-                error_response(AgentError("UNAUTHORIZED", "需要内部探针凭据。", 401)), status_code=401
+                localized(error_response(AgentError("UNAUTHORIZED", "需要内部探针凭据。", 401)), locale), status_code=401
             )
         try:
             if not ip_address(http.client.host).is_loopback:
                 raise ValueError("internal probe only")
         except ValueError:
-            return JSONResponse(error_response(Forbidden()), status_code=403)
+            return JSONResponse(localized(error_response(Forbidden()), locale), status_code=403)
         checks = {"database": "error", "session_store": "error", "snapshot": "error", "configuration": "ok"}
         probe_snapshot = None
         try:
@@ -299,7 +317,7 @@ def create_app(settings=None, model=None):
                 "checks": checks,
                 "evaluation_config": evidence(settings),
                 "batch_id": str(probe_snapshot["batch_id"]) if probe_snapshot else None,
-                "disclaimer": "内容不构成任何投资建议。",
+                "disclaimer": DISCLAIMER_EN if locale == "en" else "内容不构成任何投资建议。",
             },
             status_code=200 if ok else 503,
         )

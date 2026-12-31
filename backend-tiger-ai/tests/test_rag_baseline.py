@@ -95,6 +95,7 @@ def test_generated_sentence_cannot_invent_claims(fault):
 
 
 async def test_new_q4_q5_q6_order_and_source(client, chat, wallets):
+    client.headers["Accept-Language"] = "zh"
     session = uuid4()
     a = (await chat(client, q4(wallets[0]), session)).json()
     b = (await chat(client, Q5, session)).json()

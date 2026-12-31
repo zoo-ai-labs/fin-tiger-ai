@@ -37,7 +37,7 @@ async def business_counts(database):
 
 
 def test_canonical_questions_and_counts():
-    defs = ds.definitions()
+    defs = ds.definitions(locale='zh')
     assert [s[0] for s in defs] == [f'Q{i}' for i in range(1, 14)]
     assert [s[4] for s in defs[:5]] == [8, 8, 3, 2, 5]
     assert ds.SHORT in defs[3][-1] and ds.LONG in defs[4][-1] and ds.LONG in defs[10][-1]
@@ -70,7 +70,10 @@ async def test_preview_build_repeat_export_and_no_business_writes(database, wall
     assert by_id['Q6']['constraints']['reference_selection'] == 'mmr_greedy_unique_ordered_gold_v2'
     assert len(by_id['Q6']['constraints']['original_top20']) <= 20
     assert by_id['Q12']['expected_response']['meta']['source_request_id'] is None
-    assert by_id['Q13']['expected_response']['message'] == ds.UNKNOWN
+    from smart_money_agent.i18n import UNKNOWN_EN
+    assert by_id['Q13']['expected_response']['message'] == (
+        UNKNOWN_EN if by_id['Q13']['builder_config'].get('question_locale') == 'en' else ds.UNKNOWN
+    )
     assert {r['case_id'] for r in exported['cases'] if r['ground_truth']['judgement']=='manual'} == {'Q7','Q13'}
     report = await ds.validate(database['role']('eval'), version, require_fresh=True)
     assert report['automatic_valid'], report

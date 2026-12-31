@@ -16,6 +16,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 from pathlib import Path
 from importlib.resources import files
 from typing import Any, Literal
@@ -30,6 +31,7 @@ from pydantic import Field, model_validator
 
 from smart_money_agent.models import Parameters, Strict, validate_address
 from smart_money_agent.responses import ChatResponse
+from smart_money_agent.i18n import DISCLAIMER_EN, localized
 from smart_money_agent.questions import q3, q4, q7, legacy_steady as q6, LEGACY_RERANK as Q5
 
 logger = logging.getLogger(__name__)
@@ -254,7 +256,10 @@ async def _numeric_oracle(conn, body, expected, previous, batch_id):
     if expected.sql_oracle == "definitions":
         from smart_money_agent.metric_definitions import definition_data, GLOSSARY_SOURCE
         from smart_money_agent.questions import q7
-        check("definition_content", (body.get("data") or {}).get("items") == definition_data(q7())["items"])
+        glossary = definition_data(q7())
+        if body.get("disclaimer") == DISCLAIMER_EN:
+            glossary = localized({"message": "", "code": "OK", "data": glossary}, "en")["data"]
+        check("definition_content", (body.get("data") or {}).get("items") == glossary["items"])
         check("definition_contract", body.get("scenario") == "metric_definitions"
               and body.get("intent") == "metric_explain" and body.get("analysis") is None)
         meta = body.get("meta") or {}
@@ -384,9 +389,10 @@ async def _numeric_oracle(conn, body, expected, previous, batch_id):
             points = analysis.get("summary_points", [])
             check("profile_four_metrics_only", (body.get("data") or {}).get("kind") == "wallet_profile"
                   and all(set(i) == {"wallet_address", "explorer_url", "pnl_sol", "roi", "win_rate", "trade_count", "evidence_id"} for i in items))
+            sep = ". " if body.get("disclaimer") == DISCLAIMER_EN else "。"
             check("three_profile_sentences", len(points) == 3
-                  and analysis.get("summary") == "。".join(p["text"] for p in points) + "。"
-                  and analysis.get("summary", "").count("。") == 3)
+                  and analysis.get("summary") == sep.join(p["text"] for p in points) + sep.strip()
+                  and len(re.findall(r"。|\.(?=\s|$)", analysis.get("summary", ""))) == 3)
             check(
                 "three_profile_points",
                 [p.get("category") for p in (body.get("analysis") or {}).get("summary_points", [])]
@@ -467,10 +473,11 @@ async def _numeric_oracle(conn, body, expected, previous, batch_id):
         check("performance_explanation_policy", diag.get("explanation_policy") == "win-pnl-first-two-sentences-v1")
         check("grounded_summary_present", bool((body.get("analysis") or {}).get("summary")))
         summary = (body.get("analysis") or {}).get("summary", "")
-        sentences = summary.split("。")
+        sentences = re.split(r"。|\.(?=\s|$)", summary)
+        win, trades = ("win rate", "trade count") if body.get("disclaimer") == DISCLAIMER_EN else ("胜率", "交易次数")
         check("two_sentence_conclusion_priority", len(sentences) == 3 and sentences[-1] == ""
-              and 0 <= sentences[0].find("胜率") < sentences[0].find("PnL")
-              and 0 <= sentences[1].find("ROI") < sentences[1].find("交易次数"))
+              and 0 <= sentences[0].find(win) < sentences[0].find("PnL")
+              and 0 <= sentences[1].find("ROI") < sentences[1].find(trades))
     elif expected.sql_oracle == "rerank":
         source = (
             previous[expected.source_turn]

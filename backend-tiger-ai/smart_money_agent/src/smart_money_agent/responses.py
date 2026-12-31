@@ -244,7 +244,7 @@ class ChatResponse(Strict):
     analysis: Analysis | None
     meta: Meta
     error: ErrorDetails | None
-    disclaimer: Literal["内容不构成任何投资建议。"] = DISCLAIMER
+    disclaimer: Literal["内容不构成任何投资建议。", "This information is not investment advice."] = DISCLAIMER
 
 
 def envelope(request=None, **updates):

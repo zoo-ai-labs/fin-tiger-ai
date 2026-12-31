@@ -6,6 +6,7 @@ No business DSNs, Dune or paid model services are used. Numeric oracles are inde
 # ruff: noqa: F811
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 from time import monotonic
 from uuid import uuid4
@@ -20,11 +21,12 @@ from smart_money_agent.llm.providers import LiveModel
 from smart_money_agent.models import SCENARIO_INTENTS
 from smart_money_agent.responses import ChatResponse
 from smart_money_agent.routing import UNKNOWN
+from smart_money_agent.i18n import UNKNOWN_EN
 from smart_money_agent.settings import Settings
 from test_jev_integration import JevEndpoint, jev_settings
 from test_wallet_dataset import large_snapshot  # noqa: F401
 
-SPECS = ds.definitions()
+SPECS = ds.definitions(locale='zh')
 MODES = ['baseline', 'optimized']
 
 
@@ -35,8 +37,8 @@ def product_results():
     destination = Path(__file__).parents[1] / 'reports/q1-q13-v2-functional-results.json'
     destination.write_text(json.dumps({
         'scope': 'isolated PostgreSQL + real API + simulated models; not live model quality',
-        'expected_functional_cases': 52, 'recorded_cases': len(results),
-        'all_expected_cases_recorded': len(results) == 52,
+        'expected_functional_cases': 104, 'recorded_cases': len(results),
+        'all_expected_cases_recorded': len(results) == 104,
         'cases': results,
     }, ensure_ascii=False, indent=2) + '\n')
 
@@ -51,7 +53,7 @@ def test_current_thirteen_definitions_and_native_choices():
     assert [s[4] for s in SPECS] == [8, 8, 3, 2, 5, 5, 4, 5, 12, 5, 1, 10, 0]
     assert set(jev.SCENARIOS) == set(SCENARIO_INTENTS)
     assert ds.SHORT in questions.q8() and ds.SHORT in questions.q9()
-    assert ds.LONG in questions.q11() and '观察清单' in questions.q12()
+    assert ds.LONG in questions.q11() and '观察清单' in questions.q12(locale='zh') and 'watchlist' in questions.q12(locale='en')
     assert 'Q7' in ex.FORCED and 'Q13' in ex.FORCED and 'Q10' not in ex.FORCED
 
 
@@ -68,12 +70,14 @@ async def test_comparison_sql_executes_without_masking_database_errors(database,
     assert rows
 
 
+@pytest.mark.parametrize('locale', ['en', 'zh'])
 @pytest.mark.parametrize('adapter', ['mock', 'native_http'])
 @pytest.mark.parametrize('mode', MODES)
 @pytest.mark.parametrize('spec', SPECS, ids=[s[0] for s in SPECS])
 async def test_each_current_question_both_modes(settings, database, large_snapshot, chat, product_results,
-                                               spec, mode, adapter):
+                                               spec, mode, adapter, locale):
     qid, scenario, intent, window, limit, message = spec
+    message = questions.question(qid, locale=locale)
     cfg = config_for(settings, mode)
     endpoint = None
     model = None
@@ -85,13 +89,19 @@ async def test_each_current_question_both_modes(settings, database, large_snapsh
     sid, rid = uuid4(), uuid4()
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test',
-                                     headers={'x-api-key': 'test-a'}) as client:
+                                     headers={'x-api-key': 'test-a', 'Accept-Language': locale}) as client:
             start = monotonic()
             response = await chat(client, message, sid, rid)
             elapsed = (monotonic()-start)*1000
             body = response.json()
             assert response.status_code == 200, body
             ChatResponse.model_validate(body)
+            assert response.headers['Content-Language'] == locale
+            assert bool(re.search('[一-鿿]', response.text)) == (locale == 'zh')
+            if locale == 'zh':
+                assert body['disclaimer'] == '内容不构成任何投资建议。'
+            else:
+                assert body['disclaimer'] == 'This information is not investment advice.'
             assert body['code'] == ('UNKNOWN_INTENT' if qid == 'Q13' else 'OK'), body
             assert body['intent'] == intent
             assert body['scenario'] == (None if scenario == 'unknown' else scenario)
@@ -112,13 +122,13 @@ async def test_each_current_question_both_modes(settings, database, large_snapsh
                 assert len(body['data']['items']) == 4
                 assert body['meta']['batch_id'] is None and body['analysis'] is None
             if qid == 'Q6':
-                assert body['analysis']['summary'].count('。') == 2
+                assert len(re.findall(r'。|\.(?=\s|$)', body['analysis']['summary'])) == 2
             if qid == 'Q11':
-                assert body['analysis']['summary'].count('。') == 3
+                assert len(re.findall(r'。|\.(?=\s|$)', body['analysis']['summary'])) == 3
                 assert all(set(i) <= {'wallet_address','explorer_url','pnl_sol','roi','win_rate','trade_count','evidence_id'}
                            for i in body['data']['items'])
             if qid == 'Q13':
-                assert body['message'] == UNKNOWN and body['data'] is None and body['analysis'] is None
+                assert body['message'] == (UNKNOWN if locale == 'zh' else UNKNOWN_EN) and body['data'] is None and body['analysis'] is None
             if qid == 'Q12':
                 assert all(Decimal(i['pnl_sol']) > 0 and Decimal(i['win_rate']) > Decimal('.7')
                            and i['trade_count'] >= 2 for i in body['data']['items'])
@@ -150,7 +160,7 @@ async def test_each_current_question_both_modes(settings, database, large_snapsh
         snap = await ds.snapshot(conn, large_snapshot)
         source = {**snap, 'batch_id': str(snap['batch_id']), 'as_of': snap['as_of'].isoformat()}
         gold, constraints = await ds.reference(conn, spec, source, {
-            'short_wallet': ds.SHORT, 'long_wallet': ds.LONG, 'minimum_closes': cfg.minimum_closes})
+            'short_wallet': ds.SHORT, 'long_wallet': ds.LONG, 'minimum_closes': cfg.minimum_closes, 'question_locale': locale})
         stored = await ds.select(conn, 'SELECT response_payload FROM smart_money.conversation_logs WHERE request_id=%s', (rid,))
         assert stored[0]['response_payload'] == body
     row = {'case_id': qid, 'scenario': scenario,
@@ -163,7 +173,7 @@ async def test_each_current_question_both_modes(settings, database, large_snapsh
         assert result['observed_category'] == ('TN' if qid == 'Q13' else 'TP'), result
     if qid == 'Q13':
         assert result['category'] == 'FN' and result['forced']  # Existing custom scoring only.
-    product_results.append({'question': qid, 'mode': mode, 'adapter': adapter, 'http_status': response.status_code,
+    product_results.append({'question': qid, 'locale': locale, 'mode': mode, 'adapter': adapter, 'http_status': response.status_code,
                             'status': body['status'], 'code': body['code'], 'returned_count': body['meta']['returned_count'],
                             'elapsed_ms': round(elapsed, 3), 'functional_passed': True,
                             'observed_category': result['observed_category'], 'mismatches': result['mismatches'],
